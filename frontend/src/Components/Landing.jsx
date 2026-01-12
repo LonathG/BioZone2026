@@ -6,7 +6,7 @@ import {
   SubmitButton,
 } from "./Elements/Buttons";
 import bgimage from "../Assest/Web_Images/Bg Plexus.png";
-import portrait from "../Assest/Web_Images/Portrait.png";
+import portrait from "../Assest/Web_Images/Portrait2.png";
 import vector from "../Assest/Web_Images/Vector.png";
 import bgcardimg from "../Assest/Web_Images/Img Bg.png";
 import content from "../content/landingContent";

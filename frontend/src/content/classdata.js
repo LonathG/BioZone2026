@@ -101,7 +101,7 @@ const classData = {
           year: "2026",
           medium: "E",
           day: "Monday",
-          time: "12:00 PM - 3:30 PM",
+          time: "12:00 PM - 2:30 PM",
         },
         {
           classtype: "Paper Writing",
@@ -115,16 +115,16 @@ const classData = {
           year: "2026",
           medium: "E",
           day: "Thursday",
-          time: "12:00 PM - 5:30 PM",
+          time: "12:00 PM - 2:30 PM",
         },
       ],
     },
     {
-      locationName: "Online Class - Sinhala Medium",
+      locationName: "Online Classes (Sinhala & English)",
       address: "Online via Zoom/Teams",
-      // Updated with a placeholder image for Online classes
       addressLink: "#",
       classes: [
+        // Sinhala Medium Online
         {
           classtype: "Theory",
           year: "2027",
@@ -146,14 +146,7 @@ const classData = {
           day: "Friday",
           time: "3:00 PM - 6:00 PM",
         },
-      ],
-    },
-    {
-      locationName: "Online Class - English Medium",
-      address: "Online via Zoom/Teams",
-      // Updated with a placeholder image for Online classes
-      addressLink: "#",
-      classes: [
+        // English Medium Online
         {
           classtype: "Theory",
           year: "2027",
@@ -174,6 +167,48 @@ const classData = {
           medium: "E",
           day: "Friday",
           time: "3:00 PM - 6:30 PM",
+        },
+      ],
+    },
+    {
+      locationName: "Sisulka - Ratnapura",
+      address: "Ratnapura",
+      addressLink: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3962.6858930514654!2d80.39503097584023!3d6.685775921254513!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ae3bf1046dd5875%3A0xf53cf310303192e4!2sSisulka%20Higher%20Educational%20Institute!5e0!3m2!1sen!2slk!4v1768239682209!5m2!1sen!2slk",
+      classes: [
+        {
+          classtype: "Theory",
+          year: "2027",
+          medium: "සි",
+          day: "Sunday",
+          time: "8:00 AM - 12:00 PM",
+        },
+        {
+          classtype: "Theory",
+          year: "2026",
+          medium: "සි",
+          day: "Sunday",
+          time: "1:00 PM - 5:00 PM",
+        },
+        {
+          classtype: "Paper Class",
+          year: "2026",
+          medium: "සි",
+          day: "Monday",
+          time: "8:00 AM - 3:30 PM",
+        },
+        {
+          classtype: "Paper Writing",
+          year: "2026",
+          medium: "සි",
+          day: "Wednesday",
+          time: "3:00 PM - 5:30 PM",
+        },
+        {
+          classtype: "Paper Writing",
+          year: "2026",
+          medium: "සි",
+          day: "Thursday",
+          time: "3:00 PM - 5:30 PM",
         },
       ],
     },
@@ -299,11 +334,11 @@ const classData = {
       ],
     },
     {
-      locationName: "Online Class - සිංහල මාධ්‍ය",
+      locationName: "Online Classes (සියලුම පන්ති)",
       address: "Online via Zoom/Teams",
-      // Updated with a placeholder image for Online classes
       addressLink: "#",
       classes: [
+        // Sinhala Medium Online
         {
           classtype: "Theory",
           year: "2027",
@@ -325,14 +360,7 @@ const classData = {
           day: "සිකුරාදා",
           time: "3:00 PM - 6:00 PM",
         },
-      ],
-    },
-    {
-      locationName: "Online Class - English Medium",
-      address: "Online via Zoom/Teams",
-      // Updated with a placeholder image for Online classes
-      addressLink: "#",
-      classes: [
+        // English Medium Online
         {
           classtype: "Theory",
           year: "2027",
@@ -353,6 +381,48 @@ const classData = {
           medium: "E",
           day: "සිකුරාදා",
           time: "3:00 PM - 6:30 PM",
+        },
+      ],
+    },
+    {
+      locationName: "Sisulka - රත්නපුර",
+      address: "රත්නපුර",
+      addressLink: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3962.6858930514654!2d80.39503097584023!3d6.685775921254513!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ae3bf1046dd5875%3A0xf53cf310303192e4!2sSisulka%20Higher%20Educational%20Institute!5e0!3m2!1sen!2slk!4v1768239682209!5m2!1sen!2slk",
+      classes: [
+        {
+          classtype: "Theory",
+          year: "2027",
+          medium: "සි",
+          day: "ඉරිදා",
+          time: "8:00 AM - 12:00 PM",
+        },
+        {
+          classtype: "Theory",
+          year: "2026",
+          medium: "සි",
+          day: "ඉරිදා",
+          time: "1:00 PM - 5:00 PM",
+        },
+        {
+          classtype: "Paper Class",
+          year: "2026",
+          medium: "සි",
+          day: "සඳුදා",
+          time: "8:00 AM - 3:30 PM",
+        },
+        {
+          classtype: "Paper Writing",
+          year: "2026",
+          medium: "සි",
+          day: "බදාදා",
+          time: "3:00 PM - 5:30 PM",
+        },
+        {
+          classtype: "Paper Writing",
+          year: "2026",
+          medium: "සි",
+          day: "බ්‍රහස්පතින්දා",
+          time: "3:00 PM - 5:30 PM",
         },
       ],
     },
