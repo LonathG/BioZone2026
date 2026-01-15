@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { IoChevronDownOutline } from "react-icons/io5";
-import faqContent from "../Content/FAQContent";
+import faqContent from "../content/FAQContent";
 import { motion } from "framer-motion";
 import bgImage from "../Assest/Web_Images/Bg Plexus.png";
 
