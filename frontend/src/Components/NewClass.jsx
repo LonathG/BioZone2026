@@ -1,5 +1,5 @@
 import React from "react";
-import banner from "../Assest/Web_Images/CMBannernew.jpeg";
+import banner from "../Assest/Web_Images/NewClasses.jpeg";
 import { motion } from "framer-motion";
 import { useState, useEffect } from "react";
 const NewClass = () => {
@@ -35,7 +35,7 @@ const NewClass = () => {
         </h1>
       </motion.div>
       <img
-        className="h-auto w-full md:3/4 lg:w-3/5 rounded-lg "
+        className="h-auto w-full md:3/4 lg:w-3/5 rounded-3xl "
         src={banner}
         alt="banner"
       />

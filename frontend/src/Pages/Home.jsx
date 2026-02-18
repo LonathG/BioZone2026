@@ -50,7 +50,7 @@ const Home = () => {
       <div>
         <Video />
       </div>
-      {/* <NewClass /> */}
+      <NewClass />
       <div ref={locationsRef}>
         <Map />
       </div>
