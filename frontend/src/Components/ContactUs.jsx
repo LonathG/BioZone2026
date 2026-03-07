@@ -124,7 +124,7 @@ const ContactUs = () => {
 
     try {
       const response = await axios.post(
-        "http://localhost:3080/api/send-email",
+        `${import.meta.env.VITE_API_BASE_URL}/api/send-email`,
         {
           from: formData.email,
           to: "info@charithamunasinghe.lk", // Replace with actual email

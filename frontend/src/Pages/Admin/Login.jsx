@@ -15,7 +15,7 @@ const Login = () => {
 
 		try {
 			const response = await axios.post(
-				"https://www.charithamunasinghe.lk/api/auth/admin/login",
+				`${import.meta.env.VITE_API_BASE_URL}/api/auth/admin/login`,
 				{
 					email: username,
 					password: password,

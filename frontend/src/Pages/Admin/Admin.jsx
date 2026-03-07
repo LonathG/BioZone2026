@@ -18,7 +18,7 @@ const Admin = () => {
 	// Reusable function to fetch advertisements
 	const fetchAdvertisements = async () => {
 		try {
-			const response = await axios.get("http://localhost:3080//api/admin/");
+			const response = await axios.get(`${import.meta.env.VITE_API_BASE_URL}/api/admin/`);
 			if (response.data.message === "Advertisements fetched successfully") {
 				setAdvertisements(response.data.data);
 			} else {
@@ -78,7 +78,7 @@ const Admin = () => {
 			const uploadedUrl = cloudinaryResponse.data.secure_url;
 
 			// Upload advertisement data to the backend
-			const response = await axios.post("http://localhost:3080/api/admin/add", {
+			const response = await axios.post(`${import.meta.env.VITE_API_BASE_URL}/api/admin/add`, {
 				title,
 				description,
 				imageUrl: uploadedUrl,
@@ -117,7 +117,7 @@ const Admin = () => {
 								toast.dismiss(t.id); // Dismiss the confirmation toast
 								try {
 									const response = await axios.delete(
-										`http://localhost:3080/api/admin/delete/${id}`
+										`${import.meta.env.VITE_API_BASE_URL}/api/admin/delete/${id}`
 									);
 									if (response.status === 200) {
 										toast.success("Advertisement deleted successfully!");
@@ -300,11 +300,10 @@ const Admin = () => {
 							<button
 								type="submit"
 								disabled={uploading}
-								className={`w-full py-2 rounded-md text-white font-medium ${
-									uploading
+								className={`w-full py-2 rounded-md text-white font-medium ${uploading
 										? "bg-green-400 cursor-not-allowed"
 										: "bg-green-500 hover:bg-green-700"
-								}`}
+									}`}
 							>
 								{uploading ? `Uploading...` : "Upload Advertisement"}
 							</button>

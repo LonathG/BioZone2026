@@ -38,7 +38,7 @@ const Advertisement = () => {
     const fetchAdvertisements = async () => {
       try {
         const { data } = await axios.get(
-          "https://charithamunasinghe.lk/api/admin/"
+          `${import.meta.env.VITE_API_BASE_URL}/api/admin/`
         );
         if (
           data.message === "Advertisements fetched successfully" &&
@@ -191,9 +191,8 @@ const Advertisement = () => {
                 key={`${image}-${currentIndex}-${index}`}
                 src={image}
                 alt={`Slide ${index}`}
-                className={`object-cover h-full w-full border-[1.5px] overflow-hidden rounded-[15px] border-gray-200 mx-2 ${
-                  index === 1 ? `mx-2` : `mx-0`
-                }`}
+                className={`object-cover h-full w-full border-[1.5px] overflow-hidden rounded-[15px] border-gray-200 mx-2 ${index === 1 ? `mx-2` : `mx-0`
+                  }`}
                 initial={{ scale: 0.8, opacity: 0.5 }}
                 animate={{
                   scale: index === 1 ? (isScalingDown ? 0.8 : 1.2) : 0.8, // Scale larger for the center, slightly smaller for sides
