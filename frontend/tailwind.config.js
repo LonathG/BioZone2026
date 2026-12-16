@@ -5,9 +5,7 @@ export default {
     extend: {
       fontFamily: {
         reddit: ["RedditSans-SemiBold", "sans-serif"],
-        indumathi: ["Indumathi", "Arial", "sans-serif"],
         poppins: ["Poppins", "sans-serif"],
-        amantha: ["Amantha", "sans-serif"],
       },
       colors: {
         primarytext: "#383838", //Back text colour

@@ -1,86 +1,70 @@
-import "./App.css";
-import {
-  BrowserRouter,
-  Routes,
-  Route,
-  Navigate,
-  useNavigate,
-} from "react-router-dom";
+import { lazy, Suspense, useEffect } from "react";
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { Toaster } from "react-hot-toast";
-import { lazy, Suspense, useState, useEffect } from "react";
-import PrivateRoute from "./Services/PrivateRoute";
+import { CmsProvider, useCms } from "./cms";
 import PreLoader from "./Components/PreLoader";
 import SplashScreen from "./Components/SplashScreen";
-import { AuthProvider, useAuth } from "./Services/AuthContex";
 
 // Lazy load route components
 const Home = lazy(() => import("./Pages/Home"));
-const GalleryExpanded = lazy(() => import("./Components/Gallery_Expanded"));
-const Admin = lazy(() => import("./Pages/Admin/Admin"));
-const Login = lazy(() => import("./Pages/Admin/Login"));
+const Gallery = lazy(() => import("./Pages/Gallery"));
+const AdminApp = lazy(() => import("./admin/AdminApp"));
 
-function App() {
-  const [loadingPhase, setLoadingPhase] = useState("preloading"); // "preloading", "splash", or "loaded"
+function Website() {
+	const { pages, language, preview } = useCms();
+	const { pathname } = useLocation();
 
-  const isAuth = useAuth();
+	useEffect(() => {
+		const page = Object.values(pages).find((p) => p.path === pathname);
+		if (page?.seo.title) document.title = page.seo.title;
+	}, [pages, pathname]);
 
-  useEffect(() => {
-    const savedLanguage = localStorage.getItem("language");
-    if (savedLanguage) {
-      setLoadingPhase("loaded");
-    } else {
-      setLoadingPhase("splash");
-    }
-  }, []);
-
-  const handleLanguageChange = (lang) => {
-    localStorage.setItem("language", lang);
-    setTimeout(() => setLoadingPhase("loaded"), 3000);
-  };
-
-  const handlePreLoader = () => {
-    setLoadingPhase("splash");
-  };
-
-  if (loadingPhase === "preloading") {
-    return <PreLoader onLoaded={handlePreLoader} />;
-  }
-
-  if (loadingPhase === "splash") {
-    return <SplashScreen handleLanguageChange={handleLanguageChange} />;
-  }
-
-  return (
-    <div className="app bg-primarybg text-primarytext">
-      <Toaster position="top-center" containerStyle={{ top: 60 }} />
-      <Suspense fallback={<PreLoader onLoaded={handlePreLoader} />}>
-        <Routes>
-          <Route
-            path="/"
-            element={
-              <SplashScreen handleLanguageChange={handleLanguageChange} />
-            }
-          />
-          <Route path="/home" element={<Home />} />
-          <Route path="/gallery" element={<GalleryExpanded />} />
-          {/* Admin Routes */}
-          <Route path="/admin" element={<Login />} />
-          <Route element={<PrivateRoute isAuth={isAuth} />}>
-            <Route path="/admin/dashboard" element={<Admin />} />
-          </Route>
-          <Route path="*" element={<Navigate to="/" />} />
-        </Routes>
-      </Suspense>
-    </div>
-  );
+	return (
+		<div className="app bg-primarybg text-primarytext">
+			<Toaster position="top-center" containerStyle={{ top: 60 }} />
+			{preview && (
+				<p className="fixed bottom-3 left-1/2 z-[60] -translate-x-1/2 rounded-full bg-gray-900 px-4 py-2 text-sm text-white">
+					Preview, includes changes that are not published
+				</p>
+			)}
+			{/* First visit: choose a language before anything else */}
+			{language ? (
+				<Suspense fallback={<PreLoader />}>
+					<Routes>
+						<Route path="/" element={<SplashScreen />} />
+						<Route path="/home" element={<Home />} />
+						<Route path="/gallery" element={<Gallery />} />
+						<Route path="*" element={<Navigate to="/" />} />
+					</Routes>
+				</Suspense>
+			) : (
+				<SplashScreen />
+			)}
+		</div>
+	);
 }
 
-export default function AppWrapper() {
-  return (
-    <AuthProvider>
-      <BrowserRouter>
-        <App />
-      </BrowserRouter>
-    </AuthProvider>
-  );
+export default function App() {
+	return (
+		<BrowserRouter>
+			<Routes>
+				<Route
+					path="/admin/*"
+					element={
+						<Suspense fallback={<p className="p-10 text-center text-gray-600">Loading...</p>}>
+							<AdminApp />
+						</Suspense>
+					}
+				/>
+				<Route
+					path="*"
+					element={
+						<CmsProvider>
+							<Website />
+						</CmsProvider>
+					}
+				/>
+			</Routes>
+		</BrowserRouter>
+	);
 }

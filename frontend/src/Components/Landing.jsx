@@ -1,36 +1,17 @@
-import React, { useState, useEffect } from "react";
-import {
-  PrimaryButton,
-  SecondaryButton,
-  SecondarySubmitButton,
-  SubmitButton,
-} from "./Elements/Buttons";
-import bgimage from "../Assest/Web_Images/Bg Plexus.png";
-import portrait from "../Assest/Web_Images/Portrait2.png";
-import vector from "../Assest/Web_Images/Vector.png";
-import bgcardimg from "../Assest/Web_Images/Img Bg.png";
-import content from "../content/landingContent";
 import { motion } from "framer-motion";
+import { useCms } from "../cms";
+import { PrimaryButton, SecondaryButton } from "./Elements/Buttons";
+import Picture from "./Elements/Picture";
 
-const Landing = ({ mapref }) => {
-  const [language, setLanguage] = useState("en");
-
-  useEffect(() => {
-    const savedLanguage = localStorage.getItem("language");
-    if (savedLanguage) {
-      setLanguage(savedLanguage);
-    }
-  }, []);
-
-  const currentContent = content[language];
+const Landing = ({ content }) => {
+  const { language } = useCms();
 
   return (
     <div
       className={`2xl:px-52 xl:px-24 px-10 relative max-h-[250vh] h-auto lg:h-screen w-screen flex  mt-0 lg:mt-20 2xl:mt-10 flex-col lg:flex-row  items-center justify-start lg:justify-between gap-10 lg:gap-40 overflow-hidden`}
     >
-      <img
-        src={bgimage}
-        alt="Background DNA sample"
+      <Picture
+        image={content.background}
         className="absolute left-0 bottom-0 -z-10 animate-orbit7"
         loading="lazy"
       />
@@ -48,7 +29,7 @@ const Landing = ({ mapref }) => {
           transition={{ duration: 0.5, delay: 0.2 }}
           viewport={{ once: true, amount: 0.3 }}
         >
-          {currentContent.conducting}
+          {content.conducting}
         </motion.div>
         <motion.div
           initial={{ opacity: 0, y: 50 }}
@@ -57,7 +38,7 @@ const Landing = ({ mapref }) => {
           viewport={{ once: true, amount: 0.3 }}
         >
           <h1 className="lg:w-[350px] text-[35px] xl:text-[52px] mt-2 lg:mt-0 2xl:text-[64px] font-semibold leading-tight ease-linear ">
-            {currentContent.title}
+            {content.title}
           </h1>
         </motion.div>
 
@@ -68,7 +49,7 @@ const Landing = ({ mapref }) => {
           transition={{ duration: 0.4, delay: 0.8 }}
           viewport={{ once: true, amount: 0.3 }}
         >
-          {currentContent.description}
+          {content.description}
         </motion.p>
 
         <motion.div
@@ -78,10 +59,10 @@ const Landing = ({ mapref }) => {
           transition={{ duration: 0.5, delay: 1 }}
           viewport={{ once: true, amount: 0.3 }}
         >
-          <PrimaryButton TextContent={currentContent.onlineStudentPortal} />
+          <PrimaryButton TextContent={content.portalButton} />
           <SecondaryButton
-            TextContent={currentContent.viewTimetables}
-            locationref={mapref}
+            TextContent={content.timetableButton}
+            section="locations"
           />
         </motion.div>
       </motion.div>
@@ -92,22 +73,20 @@ const Landing = ({ mapref }) => {
         transition={{ duration: 0.5, delay: 0.5 }}
         viewport={{ once: true, amount: 0.3 }}
       >
-        <img
-          src={portrait}
-          alt="Portrait Image"
+        <Picture
+          image={content.portrait}
+          alt={content.title}
           width={460}
           className="absolute bottom-0 z-20 mb-[6px] lg:mb-[10px] ml-5  lg:ml-12 object-cover"
           loading="lazy"
         />
-        <img
-          src={vector}
-          alt="vector"
+        <Picture
+          image={content.shape}
           className="absolute z-10 -ml-20 -top-32"
           loading="lazy"
         />
-        <img
-          src={bgcardimg}
-          alt="background card image"
+        <Picture
+          image={content.cardImage}
           className=" z-10 h-[45vh] lg:h-[60vh] w-[280px] lg:w-[421px]"
           loading="lazy"
         />
@@ -127,10 +106,10 @@ const Landing = ({ mapref }) => {
               language === "si" ? "font-reddit" : ""
             } `}
           >
-            +10
+            {content.experienceNumber}
           </h1>
           <h1 className="text-[14px] xl:text-[16px] 2xl:text-[16px] font-thin mb-2">
-            {currentContent.experience}
+            {content.experience}
           </h1>
         </motion.div>
         <motion.div
@@ -145,15 +124,15 @@ const Landing = ({ mapref }) => {
               language === "si" ? "font-reddit" : ""
             }`}
           >
-            +4
+            {content.institutesNumber}
           </h1>
           <div className="h-[70%] w-[1.5px] bg-primaryHover1 mx-4"></div>
           <div className="flex flex-col items-center justify-center text-center text-primary1 p-2 w-[350px]">
             <h1 className="text-[14px] xl:text-[16px] 2xl:text-[18px] font-semibold">
-              {currentContent.institutes}
+              {content.institutes}
             </h1>
             <p className="text-[13px] w-full lg:w-auto xl:text-[15px] 2xl:text-[16px] font-thin">
-              {currentContent.institutesDescription}
+              {content.institutesDescription}
             </p>
           </div>
         </motion.div>
@@ -166,7 +145,7 @@ const Landing = ({ mapref }) => {
           viewport={{ once: true, amount: 0.3 }}
         >
           <p className="text-[13px] w-[80%] lg:w-auto xl:text-[15px] 2xl:text-[16px] text-center font-thin ">
-            {currentContent.startJourney}
+            {content.startJourney}
           </p>
         </motion.div>
       </motion.div>

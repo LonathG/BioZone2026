@@ -1,8 +1,8 @@
-import React, { useEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
 import { createNoise3D } from "simplex-noise";
 import { motion } from "framer-motion";
-import propTypes from "prop-types";
-import { cn } from "../lib/utils";
+
+const cn = (...classes) => classes.filter(Boolean).join(" ");
 
 export const Vortex = (props) => {
   const canvasRef = useRef(null);
@@ -19,12 +19,11 @@ export const Vortex = (props) => {
   const baseRadius = props.baseRadius || 1;
   const rangeRadius = props.rangeRadius || 2;
   const baseHue = 120; // Green hue
-  const rangeHue = 0; // Keep it fixed to green
-  const noiseSteps = 3;
   const xOff = 0.00125;
   const yOff = 0.00125;
   const zOff = 0.0005;
   const backgroundColor = props.backgroundColor || "#ffffff"; // Default white background
+  let frame = 0;
   let tick = 0;
   let particleProps = new Float32Array(particlePropsLength);
   let center = [0, 0];
@@ -42,7 +41,7 @@ export const Vortex = (props) => {
     if (canvas) {
       const ctx = canvas.getContext("2d");
       if (ctx) {
-        resize(canvas, ctx);
+        resize(canvas);
         initParticles();
         draw(canvas, ctx);
       }
@@ -82,7 +81,7 @@ export const Vortex = (props) => {
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
     drawParticles(ctx);
-    window.requestAnimationFrame(() => draw(canvas, ctx));
+    frame = window.requestAnimationFrame(() => draw(canvas, ctx));
   };
 
   const drawParticles = (ctx) => {
@@ -125,7 +124,7 @@ export const Vortex = (props) => {
     if (newLife > ttl) initParticle(i);
   };
 
-  const resize = (canvas, ctx) => {
+  const resize = (canvas) => {
     const container = containerRef.current;
     if (!container) return;
 
@@ -135,14 +134,19 @@ export const Vortex = (props) => {
   };
 
   useEffect(() => {
-    setup();
-    window.addEventListener("resize", () => {
+    const onResize = () => {
       const canvas = canvasRef.current;
       const ctx = canvas?.getContext("2d");
-      if (canvas && ctx) {
-        resize(canvas, ctx);
-      }
-    });
+      if (canvas && ctx) resize(canvas);
+    };
+    setup();
+    window.addEventListener("resize", onResize);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("resize", onResize);
+    };
+    // The animation is set up once; its settings never change.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (
@@ -162,14 +166,4 @@ export const Vortex = (props) => {
       </div>
     </div>
   );
-};
-
-Vortex.propTypes = {
-  particleCount: propTypes.number,
-  rangeY: propTypes.number,
-  baseSpeed: propTypes.number,
-  backgroundColor: propTypes.string,
-  className: propTypes.string,
-  containerClassName: propTypes.string,
-  children: propTypes.node,
 };

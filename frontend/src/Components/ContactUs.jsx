@@ -1,24 +1,18 @@
-import React, { useState, useEffect } from "react";
-import {
-  IoMailOutline,
-  IoCallOutline,
-  IoMapOutline,
-  IoEarth,
-} from "react-icons/io5";
-import contactUsContent from "../content/ContactUsContent";
+import { useState } from "react";
+import { IoMailOutline, IoCallOutline } from "react-icons/io5";
 import { toast } from "react-hot-toast";
 import { motion } from "framer-motion";
-import bgImage from "../Assest/Web_Images/Bg Plexus.png";
-import "react-toastify/dist/ReactToastify.css";
-import axios from "axios";
+import { useCms } from "../cms";
+import { post } from "../api";
 
 // SubmitButton Component
-const SubmitButton = ({ TextContent, onClick }) => {
+const SubmitButton = ({ TextContent, onClick, disabled }) => {
   return (
     <div className="flex items-center justify-center">
       <button
-        className="text-primarytextwhite bg-gradient-to-r from-primary1 to-primary2 hover:scale-[1.02] rounded-[5px] h-[50px] w-[145px] hover:text-white transition-all duration-200"
+        className="text-primarytextwhite bg-gradient-to-r from-primary1 to-primary2 hover:scale-[1.02] rounded-[5px] h-[50px] w-[145px] hover:text-white transition-all duration-200 disabled:opacity-60"
         onClick={onClick}
+        disabled={disabled}
       >
         {TextContent}
       </button>
@@ -30,6 +24,7 @@ const SecondarySubmitButton = ({ TextContent, onClick }) => {
   return (
     <div className="flex items-center justify-center">
       <button
+        type="button"
         className="text-primary1 border-2 bg-white border-primary1 hover:scale-[1.02] rounded-[5px] h-[48px] w-[145px] hover:text-primaryHover2 transition-all duration-200"
         onClick={onClick}
       >
@@ -52,23 +47,15 @@ const SecondarySubmitButton1 = ({ TextContent, onClick }) => {
   );
 };
 
-const ContactUs = () => {
-  const [language, setLanguage] = useState("en");
+const ContactUs = ({ content }) => {
+  const { settings } = useCms();
+  const [sending, setSending] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     subject: "",
     message: "",
   });
-
-  useEffect(() => {
-    const savedLanguage = localStorage.getItem("language");
-    if (savedLanguage) {
-      setLanguage(savedLanguage);
-    }
-  }, []);
-
-  const content = contactUsContent[language] || contactUsContent.en;
 
   const handleClear = (e) => {
     e.preventDefault();
@@ -86,17 +73,6 @@ const ContactUs = () => {
       ...prevData,
       [name]: value,
     }));
-  };
-
-  const handleWhatsAppClick = () => {
-    window.open(
-      "https://api.whatsapp.com/send/?phone=94777219676&text=Hello+Biozone&type=phone_number&app_absent=0",
-      "_blank"
-    );
-  };
-
-  const handleTelegramClick = () => {
-    window.open("https://t.me/+94777219676", "_blank");
   };
 
   const validateEmail = (email) => {
@@ -122,39 +98,22 @@ const ContactUs = () => {
       return;
     }
 
+    setSending(true);
     try {
-      const response = await axios.post(
-        `${import.meta.env.VITE_API_BASE_URL}/api/send-email`,
-        {
-          from: formData.email,
-          to: "info@charithamunasinghe.lk", // Replace with actual email
-          subject: formData.subject,
-          text: `Name: ${formData.name}\nEmail: ${formData.email}\nMessage: ${formData.message}`,
-        }
-      );
-
-      if (response.status === 200) {
-        toast.success("Email sent successfully!");
-        setFormData({
-          name: "",
-          email: "",
-          subject: "",
-          message: "",
-        });
-      } else {
-        toast.error("Failed to send email. Please try again later.");
-        console.log(response);
-      }
+      await post("/api/contact", formData);
+      toast.success(content.successMessage);
+      setFormData({ name: "", email: "", subject: "", message: "" });
     } catch (error) {
-      toast.error("An error occurred. Please try again later.");
-      console.error(error);
+      // The server explains what is wrong with a field; other failures use the dashboard's text.
+      toast.error(error.status === 400 ? error.message : content.errorMessage);
+    } finally {
+      setSending(false);
     }
   };
 
   return (
     <div
-      className={`relative w-full flex items-center justify-center overflow-hidden ${language === "si" ? "font-indumathi" : ""
-        }`}
+      className={`relative w-full flex items-center justify-center overflow-hidden`}
     >
       <div className="px-4 md:px-10 lg:px-10 xl:px-52 relative h-auto lg:h-full md:h-full flex items-center justify-center">
         {/* Container */}
@@ -168,23 +127,19 @@ const ContactUs = () => {
             viewport={{ once: true, amount: 0.3 }}
           >
             <p className=" font-poppins text-gray-500 text-[16px] sm:text-[18px] md:text-base mb-4 text-center md:text-left">
-              {language !== "en" && (
-                <span className={`${language === "si" ? "font-poppins" : ""}`}>
-                  BioZone{" "}
-                </span>
-              )}
               {content.intro}
             </p>
 
             <form className="space-y-6 mt-12" onSubmit={handleSubmit}>
               {/* Input Fields */}
               <div className="relative">
-                <label className="absolute  left-4 top-[-15px] px-2 bg-white text-black-500 text-[14px] md:text-[16px]">
-                  {content.labels.name}
+                <label htmlFor="contact-name" className="absolute  left-4 top-[-15px] px-2 bg-white text-black-500 text-[14px] md:text-[16px]">
+                  {content.nameLabel}
                 </label>
                 <div className="border border-primary1 rounded-[10px] p-2">
                   <input
                     type="text"
+                    id="contact-name"
                     name="name"
                     value={formData.name}
                     onChange={handleChange}
@@ -194,12 +149,13 @@ const ContactUs = () => {
               </div>
 
               <div className="relative">
-                <label className="absolute left-4 top-[-15px] px-2 bg-white text-black-500 text-[14px] md:text-[16px]">
-                  {content.labels.email}
+                <label htmlFor="contact-email" className="absolute left-4 top-[-15px] px-2 bg-white text-black-500 text-[14px] md:text-[16px]">
+                  {content.emailLabel}
                 </label>
                 <div className="border border-primary1 rounded-[10px] p-2">
                   <input
                     type="email"
+                    id="contact-email"
                     name="email"
                     value={formData.email}
                     onChange={handleChange}
@@ -209,12 +165,13 @@ const ContactUs = () => {
               </div>
 
               <div className="relative">
-                <label className="absolute left-4 top-[-15px] px-2 bg-white text-black-500 text-[14px] md:text-[16px]">
-                  {content.labels.subject}
+                <label htmlFor="contact-subject" className="absolute left-4 top-[-15px] px-2 bg-white text-black-500 text-[14px] md:text-[16px]">
+                  {content.subjectLabel}
                 </label>
                 <div className="border border-primary1 rounded-[10px]  p-2">
                   <input
                     type="text"
+                    id="contact-subject"
                     name="subject"
                     value={formData.subject}
                     onChange={handleChange}
@@ -224,12 +181,13 @@ const ContactUs = () => {
               </div>
 
               <div className="relative">
-                <label className="absolute left-4 top-[-15px] px-2 bg-white text-black-500 text-[14px] md:text-[16px]">
-                  {content.labels.message}
+                <label htmlFor="contact-message" className="absolute left-4 top-[-15px] px-2 bg-white text-black-500 text-[14px] md:text-[16px]">
+                  {content.messageLabel}
                 </label>
                 <div className="border border-primary1 rounded-[10px]  p-3">
                   <textarea
                     rows="4"
+                    id="contact-message"
                     name="message"
                     value={formData.message}
                     onChange={handleChange}
@@ -241,12 +199,13 @@ const ContactUs = () => {
               {/* Buttons */}
               <div className="flex lg:justify-end gap-3 lg:gap-5 justify-center ">
                 <SecondarySubmitButton
-                  TextContent={content.buttons.clear}
+                  TextContent={content.clearButton}
                   onClick={handleClear}
                 />
                 <SubmitButton
-                  TextContent={content.buttons.submit}
+                  TextContent={content.submitButton}
                   onClick={handleSubmit}
+                  disabled={sending}
                 />
               </div>
             </form>
@@ -271,12 +230,10 @@ const ContactUs = () => {
             viewport={{ once: true, amount: 0.3 }}
           >
             <h2 className="font-reddit text-[#008861] text-center text-4xl lg:text-4xl md:text-[64px] font-[600px] lg:mt-0 md:mt-5 mb-4 lg:mb-10">
-              {content.getInTouch}
+              {content.heading}
             </h2>
             <p className="text-gray-500 text-center text-sm sm:text-base mb-6">
-              <span className={`${language === "si" ? "font-poppins" : ""}`}>
-                {content.description}
-              </span>
+              {content.description}
             </p>
 
             {/* Contact Cards */}
@@ -288,18 +245,10 @@ const ContactUs = () => {
                 </span>
                 <div className="absolute bottom-4 left-4 sm:bottom-6 sm:left-5 text-wrap overflow-hidden">
                   <p className="text-black font-semibold text-sm sm:font-medium">
-                    <span
-                      className={`${language === "si" ? "font-poppins" : ""}`}
-                    >
-                      {content.contactMethods.email}
-                    </span>
+                    {content.emailCard}
                   </p>
                   <p className="text-black font-light text-xs sm:text-[14px] opacity-70 text-wrap w-full">
-                    <span
-                      className={`${language === "si" ? "font-poppins" : ""}`}
-                    >
-                      info@charithamunasinghe.lk
-                    </span>
+                    {settings.email}
                   </p>
                 </div>
               </div>
@@ -311,71 +260,34 @@ const ContactUs = () => {
                 </span>
                 <div className="absolute bottom-4 left-4 sm:bottom-4 sm:left-5">
                   <p className="text-black font-semibold text-sm sm:font-medium">
-                    {content.contactMethods.call}
+                    {content.callCard}
                   </p>
                   <p className="text-black font-light text-xs sm:text-sm opacity-70">
-                    <span className={`grid sm:grid-cols-2 grid-cols-3  gap-x-4 ${language === "si" ? "font-poppins" : ""}`}>
-                      <span className="sm:text-[12px] text-[10px]">+94 77 721 9676</span>
-                      <span className="sm:text-[12px] text-[10px]">+94 77 759 0796</span>
-                      <span className="sm:text-[12px] text-[10px]">+94 71 695 4387</span>
+                    <span className="grid sm:grid-cols-2 grid-cols-3 gap-x-4">
+                      {settings.phones.map(({ number }) => (
+                        <a key={number} href={`tel:${number.replace(/[^+\d]/g, "")}`} className="sm:text-[12px] text-[10px]">
+                          {number}
+                        </a>
+                      ))}
                     </span>
-
                   </p>
                 </div>
               </div>
 
-              {/* Card 3 */}
-              {/* <div className="bg-white shadow-md rounded-md p-4 flex items-center gap-4 relative h-32 w-full sm:w-64 md:w-[200px] sm:p-10">
-                <span className="text-primary1 text-3xl absolute top-4 left-4 sm:top-5 sm:left-5">
-                  <IoMapOutline />
-                </span>
-                <div className="absolute bottom-4 left-4 sm:bottom-6 sm:left-5">
-                  <p className="text-gray-700 font-semibold text-sm sm:font-medium">
-                    {content.contactMethods.visit}
-                  </p>
-                  <p className="text-gray-500 text-xs sm:text-sm">
-                    Colombo 03, Kollupitiya
-                  </p>
-                </div>
-              </div> */}
+              
 
-              {/* Card 4 */}
-              {/* <div className="bg-white shadow-md rounded-md p-4 flex items-center gap-4 relative h-32 w-full sm:w-64 md:w-[200px] sm:p-10">
-                <span className="text-primary1 text-3xl absolute top-4 left-4 sm:top-5 sm:left-5">
-                  <IoEarth />
-                </span>
-                <div className="absolute bottom-4 left-4 sm:bottom-6 sm:left-5">
-                  <p className="text-gray-700 font-semibold text-sm sm:font-medium">
-                    {content.contactMethods.website}
-                  </p>
-                  <p className="text-gray-500 text-xs sm:text-sm">
-                    www.biozone.lk
-                  </p>
-                </div>
-              </div>*/}
+              
             </div>
 
             {/* Action Buttons */}
             <div className="flex flex-col sm:flex-row gap-6 lg:gap-x-[50px] md:justify-center md:gap-18 w-full">
               <SecondarySubmitButton1
-                TextContent={
-                  <span
-                    className={`${language === "si" ? "font-poppins" : ""}`}
-                  >
-                    {content.actionButtons.whatsapp}
-                  </span>
-                }
-                onClick={handleWhatsAppClick}
+                TextContent={content.whatsappButton}
+                onClick={() => window.open(settings.whatsappUrl, "_blank")}
               />
               <SecondarySubmitButton1
-                TextContent={
-                  <span
-                    className={`${language === "si" ? "font-poppins" : ""}`}
-                  >
-                    {content.actionButtons.telegram}
-                  </span>
-                }
-                onClick={handleTelegramClick}
+                TextContent={content.telegramButton}
+                onClick={() => window.open(settings.telegramUrl, "_blank")}
               />
             </div>
           </motion.div>

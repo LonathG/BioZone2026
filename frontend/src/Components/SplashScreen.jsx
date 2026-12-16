@@ -1,76 +1,61 @@
-import React, { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import bgimage from "../Assest/Web_Images/Bg Plexus.png";
-import Logo from "../Assest/Web_Images/BioZoneLogo.png";
-import { LanguageToggleButton, SplashScreenLanguageToggleButton } from "./Elements/Buttons";
-import content from "../content/splashScreenContent";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
+import { useCms } from "../cms";
+import Picture from "./Elements/Picture";
 
-const SplashScreen = ({ handleLanguageChange }) => {
-  const [language, setLanguage] = useState("en");
-  const [isLanguageSelected, setIsLanguageSelected] = useState(false);
-  const [isAnimating, setIsAnimating] = useState(false);
-  const navigate = useNavigate();
+const buttonStyle =
+	"text-primary1 border-2 bg-white border-primary1  hover:scale-[1.02] rounded-[8px] h-[48px] w-60 hover:text-primaryHover2 transition-all duration-200 px-2";
 
-  useEffect(() => {
-    const savedLanguage = localStorage.getItem("language");
-    if (savedLanguage) {
-      setLanguage(savedLanguage);
-    }
-  }, []);
+const SplashScreen = () => {
+	const { pages, settings, setLanguage } = useCms();
+	const [chosen, setChosen] = useState(null);
+	const navigate = useNavigate();
+	const { pathname } = useLocation();
+	const content = pages.splash?.sections.find((s) => s.type === "splash")?.content;
 
-  useEffect(() => {
-    if (isLanguageSelected) {
-      setIsAnimating(true);
-      const timer = setTimeout(() => {
-        handleLanguageChange(language);
-        navigate("/home"); // Redirect to home screen
-      }, 3000); // Adjust the duration as needed
+	useEffect(() => {
+		if (!chosen) return undefined;
+		const timer = setTimeout(() => {
+			setLanguage(chosen);
+			// Someone who opened another page directly stays on it.
+			if (pathname === "/") navigate("/home");
+		}, 3000);
+		return () => clearTimeout(timer);
+	}, [chosen, setLanguage, navigate, pathname]);
 
-      return () => clearTimeout(timer);
-    }
-  }, [isLanguageSelected, language, handleLanguageChange, navigate]);
-
-  const currentContent = content[language];
-
-  return (
-    <div className="flex items-center justify-center min-h-screen relative">
-      {/* Background Image */}
-      <img
-        src={bgimage}
-        alt="Background DNA sample"
-        className="absolute left-0 bottom-0 -z-10 animate-orbit"
-      />
-      <div className="text-center relative z-10">
-        {/* Logo with Animation */}
-        <motion.img
-          alt="Biozone logo"
-          className="mx-auto mb-4"
-          height="100"
-          src={Logo}
-          width="100"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1, scale: isAnimating ? 1.5 : 1 }}
-          transition={{ duration: 1.5 }}
-        />
-        {!isAnimating && (
-          <>
-            <h1 className="text-2xl font-bold text-green-600 mb-8">BIOZONE</h1>
-            <p className="text-gray-600 mb-4">
-              {currentContent.selectLanguage}
-            </p>
-            <SplashScreenLanguageToggleButton
-              onLanguageChange={(lang) => {
-                setLanguage(lang);
-                localStorage.setItem("language", lang);
-                setIsLanguageSelected(true);
-              }}
-            />
-          </>
-        )}
-      </div>
-    </div>
-  );
+	return (
+		<div className="flex items-center justify-center min-h-screen relative">
+			<Picture image={content?.background} className="absolute left-0 bottom-0 -z-10 animate-orbit" />
+			<div className="text-center relative z-10">
+				{/* Logo with Animation */}
+				<motion.img
+					alt={settings.logo?.alt || `${settings.siteName} logo`}
+					className="mx-auto mb-4"
+					height="100"
+					src={settings.logo?.url || "/BioZoneLogo.png"}
+					width="100"
+					initial={{ opacity: 0 }}
+					animate={{ opacity: 1, scale: chosen ? 1.5 : 1 }}
+					transition={{ duration: 1.5 }}
+				/>
+				{!chosen && (
+					<>
+						<h1 className="text-2xl font-bold text-green-600 mb-8">{settings.siteName}</h1>
+						<p className="text-gray-600 mb-4">{content?.selectLanguage}</p>
+						<div className="flex flex-col items-center justify-center gap-1 ">
+							<button className={buttonStyle} onClick={() => setChosen("en")}>
+								{content?.englishLabel || "English"}
+							</button>
+							<button className={`${buttonStyle} mt-3`} onClick={() => setChosen("si")}>
+								{content?.sinhalaLabel || "සිංහල"}
+							</button>
+						</div>
+					</>
+				)}
+			</div>
+		</div>
+	);
 };
 
 export default SplashScreen;

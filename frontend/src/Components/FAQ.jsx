@@ -1,32 +1,25 @@
-import React, { useState, useEffect } from "react";
+import { useState } from "react";
 import { IoChevronDownOutline } from "react-icons/io5";
-import faqContent from "../content/FAQContent";
 import { motion } from "framer-motion";
-import bgImage from "../Assest/Web_Images/Bg Plexus.png";
+import Picture from "./Elements/Picture";
+import { useCms } from "../cms";
 
-const FAQ = () => {
+const FAQ = ({ content }) => {
+	const { pages } = useCms();
 	const [openIndex, setOpenIndex] = useState(null);
-	const [language, setLanguage] = useState("en");
+	const background = pages.home.sections.find((s) => s.type === "hero")?.content.background;
 
 	const toggleFAQ = (index) => {
 		setOpenIndex(openIndex === index ? null : index);
 	};
 
-	useEffect(() => {
-		const savedLanguage = localStorage.getItem("language");
-		if (savedLanguage) {
-			setLanguage(savedLanguage);
-		}
-	}, []);
 
-	const content = faqContent[language] || faqContent.en;
-	const faqs = content.questions || [];
+	const faqs = content.questions;
 
 	return (
-		<div className={`relative w-full lg:min-h-screen py-10 lg:py-0 h-full flex items-center justify-center overflow-hidden ${language === "si" ? "font-indumathi" : ""}`}>
-			<img
-				src={bgImage}
-				alt="Background"
+		<div className={`relative w-full lg:min-h-screen py-10 lg:py-0 h-full flex items-center justify-center overflow-hidden`}>
+			<Picture
+				image={background}
 				className="absolute w-full h-full object-cover opacity-90"
 			/>
 			<div className="2xl:px-52 xl:px-24 px-10 relative flex items-center justify-center overflow-hidden">
@@ -55,7 +48,7 @@ const FAQ = () => {
 						{faqs.map((faq, index) => (
 							<motion.div
 								key={index}
-								className={`border-b border-gray-300 ${language === "si" ? "font-poppins" : ""}`}
+								className={`border-b border-gray-300`}
 								initial={{ opacity: 0, y: 50 }}
 								whileInView={{ opacity: 1, y: 0 }}
 								transition={{ duration: 0.5, delay: index * 0.1 }}
@@ -65,6 +58,7 @@ const FAQ = () => {
 								<button
 									className="w-full flex justify-between items-center py-4 text-left focus:outline-none"
 									onClick={() => toggleFAQ(index)}
+									aria-expanded={openIndex === index}
 								>
 									<span className="lg:text-lg text-[16px] font-normal lg:font-normal text-gray-700">
 										{faq.q}
@@ -82,11 +76,11 @@ const FAQ = () => {
 								<div
 									className={`text-gray-600 overflow-hidden transition-all duration-500 ${
 										openIndex === index
-											? "max-h-40 opacity-100"
+											? "max-h-[1200px] opacity-100"
 											: "max-h-0 opacity-0"
 									}`}
 								>
-									<p className="pb-4 lg:text-sm text-[14px] text-[#7b7b7b]">
+									<p className="whitespace-pre-line pb-4 lg:text-sm text-[14px] text-[#7b7b7b]">
 										{faq.a}
 									</p>
 								</div>

@@ -1,18 +1,13 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
-import Sitemap from "vite-plugin-sitemap";
+
+// In development the API and uploaded files come from the backend server.
+const backend = "http://127.0.0.1:3080";
+const proxy = { "/api": backend, "/uploads": backend };
 
 // https://vite.dev/config/
 export default defineConfig({
-	plugins: [
-		react(),
-		Sitemap({
-			hostname: "https://biozone2026.com", // Replace with actual domain when ready
-			dynamicRoutes: ["/home", "/gallery"],
-			exclude: ["/admin", "/admin/dashboard"],
-		}),
-	],
-	optimizeDeps: {
-		include: ["swiper"],
-	},
+	plugins: [react()],
+	server: { proxy },
+	preview: { proxy },
 });

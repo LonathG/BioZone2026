@@ -1,0 +1,1654 @@
+{
+ "settings": {
+  "siteName": "BIOZONE",
+  "loadingText": {
+   "en": "Loading...",
+   "si": "Loading..."
+  },
+  "logo": {
+   "url": "/uploads/original-biozonelogo.png",
+   "alt": ""
+  },
+  "footerLogo": {
+   "url": "/uploads/original-logo.png",
+   "alt": ""
+  },
+  "favicon": {
+   "url": "/uploads/original-biozonelogo.png",
+   "alt": ""
+  },
+  "headerPortalButton": {
+   "en": "Online Student Portal",
+   "si": "Online Student Portal"
+  },
+  "portalUrl": "https://charithamunasinghe.com/login",
+  "email": "info@charithamunasinghe.lk",
+  "phones": [
+   {
+    "number": "+94 77 721 9676"
+   },
+   {
+    "number": "+94 77 759 0796"
+   },
+   {
+    "number": "+94 71 695 4387"
+   }
+  ],
+  "whatsappUrl": "https://api.whatsapp.com/send/?phone=94777219676&text=Hello+Biozone&type=phone_number&app_absent=0",
+  "telegramUrl": "https://t.me/+94777219676",
+  "socials": [
+   {
+    "label": {
+     "en": "Facebook",
+     "si": "Facebook"
+    },
+    "url": "https://web.facebook.com/p/DrCharitha-Munasinghe-100064107070329/"
+   },
+   {
+    "label": {
+     "en": "Instagram",
+     "si": "Instagram"
+    },
+    "url": "https://www.instagram.com/dr.charithamunasinghe/?hl=en"
+   },
+   {
+    "label": {
+     "en": "Youtube",
+     "si": "Youtube"
+    },
+    "url": "https://www.youtube.com/@dr.charithamunasinghe2336"
+   },
+   {
+    "label": {
+     "en": "TikTok",
+     "si": "Tiktok"
+    },
+    "url": "https://www.tiktok.com/@dr.charitha_munasinghe"
+   }
+  ],
+  "copyright": {
+   "en": "© 2025 BioZone by Charitha Munasinghe. Developed by",
+   "si": "© 2025 BioZone by Charitha Munasinghe. Developed by"
+  },
+  "creditName": "Webminds",
+  "creditUrl": "https://webmindsdesigns.com/",
+  "copyrightEnd": {
+   "en": ". All rights reserved.",
+   "si": ". All rights reserved."
+  }
+ },
+ "pages": {
+  "splash": {
+   "path": "/",
+   "seo": {
+    "title": "Biozone - Dr.Charitha Munasinghe",
+    "description": "Join Dr. Charitha Munasinghe's expert-led biology classes in Sri Lanka. English and Sinhala medium Advanced Level Biology classes offered in Colombo, Ratnapura, Nugegoda, and the Western Province. Providing high-quality A/L biology education for academic excellence.",
+    "keywords": "Charitha Munasinghe, Charitha Munasinha, Dr Charitha Munasinghe, Biozone, Biology class, English biology class, Biology class Sri Lanka, Biology class Colombo, Biology class Rathnapura, Biology class Nugegoda, A/L class, Advanced level biology class, best biology class, Weston province, English medium, Sinhala medium",
+    "ogTitle": "",
+    "ogDescription": "",
+    "ogImage": {
+     "url": "/uploads/original-077.jpg",
+     "alt": ""
+    },
+    "noindex": false
+   },
+   "sections": [
+    {
+     "key": "splash",
+     "type": "splash",
+     "content": {
+      "selectLanguage": {
+       "en": "Select language to continue",
+       "si": "දිගටම යාමට භාෂාව තෝරන්න"
+      },
+      "background": {
+       "url": "/uploads/original-bg-plexus.png",
+       "alt": ""
+      },
+      "englishLabel": "English",
+      "sinhalaLabel": "සිංහල"
+     }
+    }
+   ]
+  },
+  "home": {
+   "path": "/home",
+   "seo": {
+    "title": "Biozone - Dr.Charitha Munasinghe",
+    "description": "Join Dr. Charitha Munasinghe's expert-led biology classes in Sri Lanka. English and Sinhala medium Advanced Level Biology classes offered in Colombo, Ratnapura, Nugegoda, and the Western Province. Providing high-quality A/L biology education for academic excellence.",
+    "keywords": "Charitha Munasinghe, Charitha Munasinha, Dr Charitha Munasinghe, Biozone, Biology class, English biology class, Biology class Sri Lanka, Biology class Colombo, Biology class Rathnapura, Biology class Nugegoda, A/L class, Advanced level biology class, best biology class, Weston province, English medium, Sinhala medium",
+    "ogTitle": "",
+    "ogDescription": "",
+    "ogImage": {
+     "url": "/uploads/original-077.jpg",
+     "alt": ""
+    },
+    "noindex": false
+   },
+   "sections": [
+    {
+     "key": "hero",
+     "type": "hero",
+     "content": {
+      "conducting": {
+       "en": "Conducts classes in English & Sinhala medium",
+       "si": "උසස් පෙළ ජීව විද්‍යාව, සිංහල හා ඉංග්‍රීසි භාෂා ද්විත්වයෙන්ම"
+      },
+      "title": {
+       "en": "DR.CHARITHA MUNASINGHE",
+       "si": "වෛද්‍ය චරිත මුණසිංහ"
+      },
+      "description": {
+       "en": "Graduated from the prestigious University of Peradeniya, he found his true calling in teaching, empowering countless students to gain admission to state universities, particularly into medical faculties. With a legacy spanning 10 triumphant years, he is ready to guide you towards your goals.",
+       "si": "කීර්තිමත් පේරාදෙණිය විශ්ව විද්‍යාලයේ උපාධිධාරියකු වන ඔහු,\nසුවහසක් සිසුන්ගේ අනාගතය ආලෝකමත් කිරීමට ගුරු දිවිය ආදරයෙන් වැළඳ ගත්තෙකි.\n\nවසර දහයකට වැඩි කාලයක්,\nසුවහසක් සිසුන්ට විශ්ව විද්‍යාල වරම් ලබා\nතම වෛද්‍ය සිහිනයන් සැබෑ කර ගැනීමට මගපෙන්වූ ඔහු,\nඔබේ අනාගත සිහින සැබෑ කර ගැනීමට නිවැරදිම තෝරාගැනීමයි."
+      },
+      "portalButton": {
+       "en": "Online Student Portal",
+       "si": "Online Student Portal"
+      },
+      "timetableButton": {
+       "en": "View Timetables",
+       "si": "කාලසටහන් බලන්න"
+      },
+      "experienceNumber": "+10",
+      "experience": {
+       "en": "Experience",
+       "si": "වසර ගණනාවක ක්ෂේත්‍රයේ පලපුරුද්ද"
+      },
+      "institutesNumber": "+4",
+      "institutes": {
+       "en": "INSTITUTES",
+       "si": ""
+      },
+      "institutesDescription": {
+       "en": "With the flexible Zoom classes",
+       "si": "Zoom තාක්ෂණය ඔස්සේ හෝ සජීවීව පන්ති වලට සහභාගිවීමට   විශ්වසනීය ආයතන"
+      },
+      "startJourney": {
+       "en": "Start your journey today!",
+       "si": "ඔබේ සාර්ථකත්වයෙහි මුල් පියවර තබන්න!"
+      },
+      "portrait": {
+       "url": "/uploads/original-portrait2.png",
+       "alt": ""
+      },
+      "cardImage": {
+       "url": "/uploads/original-img-bg.png",
+       "alt": ""
+      },
+      "shape": {
+       "url": "/uploads/original-vector.png",
+       "alt": ""
+      },
+      "background": {
+       "url": "/uploads/original-bg-plexus.png",
+       "alt": ""
+      }
+     }
+    },
+    {
+     "key": "accolades",
+     "type": "videos",
+     "content": {
+      "title": {
+       "en": "Accolades",
+       "si": "Achievements"
+      },
+      "subtitle": {
+       "en": "Showcasing our proud achievements",
+       "si": "විජයග්‍රාහී ගමනක සන්ධිස්ථාන"
+      },
+      "description": {
+       "en": "Awarded for the People's Pinnacle most outstanding sinhala & english medium biology teacher for the year 2024",
+       "si": "සිසු පරපුරේ අඛණ්ඩ විශ්වාසය තහවුරු කරමින් People’s Pinnacle 2024 සම්මාන උළෙලේ, වසරේ විශිෂ්ඨතම සිංහල හා ඉංග්‍රීසි මාධ්‍ය ජීව විද්‍යාව ගුරුවරයාට හිමි සම්මානයෙන් මෙසේ පිදුම් ලැබූ වගයි."
+      },
+      "videos": [
+       {
+        "video": {
+         "url": "/uploads/original-vid1.mp4",
+         "alt": ""
+        }
+       },
+       {
+        "video": {
+         "url": "/uploads/original-vid2.mp4",
+         "alt": ""
+        }
+       },
+       {
+        "video": {
+         "url": "/uploads/original-vid3.mp4",
+         "alt": ""
+        }
+       }
+      ]
+     }
+    },
+    {
+     "key": "announcements",
+     "type": "announcements",
+     "content": {
+      "eyebrow": {
+       "en": "Announcements",
+       "si": "දැනුම්දීම"
+      },
+      "title": {
+       "en": "Our New Announcement",
+       "si": "අපගේ නව දැනුම්දීම"
+      },
+      "limit": 3
+     }
+    },
+    {
+     "key": "locations",
+     "type": "locations",
+     "content": {
+      "title": {
+       "en": "Our Locations",
+       "si": "අපගේ ආයතන"
+      },
+      "subtitle": {
+       "en": "See what's best for you",
+       "si": "ඔබට ගැලපෙනම ආයතනය තෝරා ගන්න"
+      },
+      "description": {
+       "en": "Prefer face-to-face interaction? Our physical classes are hosted at multiple locations in english medium where every student gets personalised attention, ensuring that you achieve your very best",
+       "si": "සජීවීව පන්ති කාමරයක සිට අධ්‍යයන කටයුතුවල යෙදීමට කැමති ඔබට, ඔබගේ අවශ්‍යතාවන් වලට ගැලපෙන පරිදි තෝරා ගැනීමට ආයතන කිහිපයක් ම ඇත."
+      },
+      "viewTimetable": {
+       "en": "Click for more",
+       "si": "කාලසටහන බලන්න"
+      },
+      "footerNote": {
+       "en": "Times may change due to agile timetable",
+       "si": "කාලසටහනේ වෙනස්කම් ඇතිවිය හැක"
+      }
+     }
+    },
+    {
+     "key": "gallery",
+     "type": "galleryPreview",
+     "content": {
+      "gallery": {
+       "en": "Gallery",
+       "si": "ගැලරිය"
+      },
+      "title": {
+       "en": "Explore the Moments",
+       "si": "සාර්ථකත්වයේ පියසටහන්"
+      },
+      "description": {
+       "en": "Witness engaging classroom sessions where learning comes alive. From interactive discussions to practical activities, see how students grow and excel.",
+       "si": "අපගේ සජීවී පන්තිවල අන්තර් ක්‍රියාකාරී ඉගෙනුම් පරිසරය ඔස්සේ සිසුන් ව තම විශිෂ්ටත්වය කරා ළඟා කරවන අයුරු අත්දකින්න."
+      },
+      "inspiringMoments": {
+       "en": "Inspiring Moments",
+       "si": "සිසුන්ගේ තර්කන හැකියාවන් වැඩිදියුණු කරන සාකච්ඡා හා ප්‍රායෝගික ක්‍රියාකාරකම් වලින් සමන්විත අද්විතිය ඉගැනුම් පරිසරයක්"
+      },
+      "journeyNumber": 10,
+      "completedJourney": {
+       "en": "Completed Journey",
+       "si": "කාලයක් මුළුල්ලේ සාර්ථක සිසුන්ගේ තෝරා ගැනීම"
+      },
+      "feedbackNumber": 800,
+      "positiveFeedback": {
+       "en": "Positive Feedback",
+       "si": "ධනාත්මක ප්‍රතිචාර"
+      },
+      "viewsNumber": 134,
+      "galleryView": {
+       "en": "Gallery Views",
+       "si": "දසුන්"
+      },
+      "usersNumber": 321,
+      "registeredUsers": {
+       "en": "Registered Users",
+       "si": "ලියාපදිංචි පරිශීලකයින්"
+      },
+      "loadMore": {
+       "en": "Load More",
+       "si": "තවත් බලන්න"
+      },
+      "photos": [
+       {
+        "image": {
+         "url": "/uploads/original-066.jpg",
+         "alt": ""
+        }
+       },
+       {
+        "image": {
+         "url": "/uploads/original-12.jpg",
+         "alt": ""
+        }
+       },
+       {
+        "image": {
+         "url": "/uploads/original-16.jpg",
+         "alt": ""
+        }
+       },
+       {
+        "image": {
+         "url": "/uploads/original-20.jpg",
+         "alt": ""
+        }
+       },
+       {
+        "image": {
+         "url": "/uploads/original-15.jpg",
+         "alt": ""
+        }
+       },
+       {
+        "image": {
+         "url": "/uploads/original-31.jpg",
+         "alt": ""
+        }
+       },
+       {
+        "image": {
+         "url": "/uploads/original-33.jpg",
+         "alt": ""
+        }
+       },
+       {
+        "image": {
+         "url": "/uploads/original-37.jpg",
+         "alt": ""
+        }
+       },
+       {
+        "image": {
+         "url": "/uploads/original-9.jpg",
+         "alt": ""
+        }
+       }
+      ]
+     }
+    },
+    {
+     "key": "faq",
+     "type": "faq",
+     "content": {
+      "support": {
+       "en": "Support",
+       "si": "සහය"
+      },
+      "title": {
+       "en": "Frequently Asked Questions",
+       "si": "නිතර අසන ප්‍රශ්න"
+      },
+      "description": {
+       "en": "Can’t find the answer you’re looking for? Please chat with our friendly team.",
+       "si": "ඔබ සොයන පිළිතුර සොයාගත නොහැකිද? කරුණාකර අපගේ සහයක කණ්ඩායම සමඟ කතා කරන්න."
+      },
+      "questions": [
+       {
+        "q": {
+         "en": "What is BioZone?",
+         "si": "BioZone යනු කුමක්ද?"
+        },
+        "a": {
+         "en": "BioZone is a platform which conducts english & sinhala medium classes, both physically and online. Also provides various educational resources and support.",
+         "si": "BioZone යනූ ජීව විද්‍යා පන්ති (online හා භෞතික) පවත්වනු ලබන, විවිධ අධ්‍යාපනික සම්පත් සහ සහාය ලබා දෙන වෙබ් අඩවියකි."
+        }
+       },
+       {
+        "q": {
+         "en": "How do I enroll for classes?",
+         "si": "පන්ති සඳහා ලියාපදිංචි වන්නේ කෙසේද?"
+        },
+        "a": {
+         "en": "You can enroll by visiting our website and signing up, or through any of the institutes mentioned above.",
+         "si": "අපගේ වෙබ් අඩවිය ඔස්සේ සහ ඉහත සඳහන් ආයතන මගින් පන්ති සඳහා ලියාපදිංචි විය හැක."
+        }
+       },
+       {
+        "q": {
+         "en": "How are classes conducted?",
+         "si": "පන්ති පැවැත්වෙන්නේ කෙසේද?"
+        },
+        "a": {
+         "en": "Classes are conducted online through live video sessions or in person at the institutes mentioned above.",
+         "si": "Zoom තාක්ෂණය යොදා ගනිමින් මාර්ග ගත ක්‍රමයටද, ඉහත සඳහන් ආයතන වලදී භෞතික පන්ති  ද පැවැත්වේ."
+        }
+       },
+       {
+        "q": {
+         "en": "Can I download course materials?",
+         "si": "පාඨමාලා ද්‍රව්‍ය බාගත කළ හැකිද?"
+        },
+        "a": {
+         "en": "Yes, course materials are available for download after enrollment.",
+         "si": "ඔව්, ලියාපදිංචි වීමෙන් පසු පාඨමාලා ද්‍රව්‍ය බාගත කිරීමට හැක."
+        }
+       },
+       {
+        "q": {
+         "en": "How do I pay for a class?",
+         "si": "පන්තියක් සඳහා ගෙවීම් කරන ආකාරය කුමක්ද?"
+        },
+        "a": {
+         "en": "You can pay via Bank Cards, Payment gateway, or bank transfer.",
+         "si": "ඔබට බැංකු කාඩ්පත්, ගෙවීම් portal හෝ බැංකු ගිණුමට මුදල් යැවීම හරහා ගෙවීම් කළ හැක."
+        }
+       }
+      ]
+     }
+    },
+    {
+     "key": "about",
+     "type": "about",
+     "content": {
+      "topic": {
+       "en": "About Us",
+       "si": "අප ගැන හැඳින්වීමක්"
+      },
+      "title1": {
+       "en": "Where",
+       "si": "සුසංයෝගයක්"
+      },
+      "title2": {
+       "en": "Biology and",
+       "si": "සහ"
+      },
+      "title3": {
+       "en": "Technology",
+       "si": "ජීව විද්‍යාව"
+      },
+      "title4": {
+       "en": "Meet",
+       "si": "තාක්ෂණය"
+      },
+      "description1": {
+       "en": "Now through this website, he is ready to guide you towards your academic goals with personalized support and resources.",
+       "si": "මෙම වෙබ් අඩවිය ඔස්සේ, ඔබේ අවශ්‍යතාවයන් වලට ගැලපෙන පරිදි මඟ පෙන්වීම ලබා දෙමින් සාර්ථකත්වය කරා ඔබව ළඟා කරවීමට ඔහු සූදානම්."
+      },
+      "description3": {
+       "en": "His dedication and expertise have made him a trusted mentor for Advanced Level students.",
+       "si": "වසර ගණනාවක කැපවීම සහ ප්‍රවීණත්වය සමග ඔහු උසස් පෙළ  සිසුන්ගේ විශ්වසනීයම ගුරුවරයාය."
+      },
+      "description5": {
+       "en": "With his deep knowledge of biology and passion for teaching, he inspires many students to succeed.",
+       "si": "මෙම වෙබ් අඩවිය ඔබගේ අවශ්‍යතාවයන්ට සරිලන මග පෙන්වීම හා සම්පත් දායකත්වය ලබා දෙමින් ඔබගේ අධ්‍යයන කටයුතුවලට මහඟු රුකුලක් වනු ඇත."
+      },
+      "description6": {
+       "en": "This website is here to help you achieve your biology goals by offering personalized guidance and essential resources for your learning journey.",
+       "si": "ජීව විද්‍යාව පිළිබඳව ඇති හසල දැනුමත්, ඉගැන්වීම කෙරෙහි ඇති අසීමිත කැපවීමත් පෙරදැරිව ඔහු සුවහසක් සිසුන් සාර්ථකත්වය කරා යොමු කොට ඇත."
+      },
+      "description4": {
+       "en": "Graduating from the University of Peradeniya, Dr. Charitha Munasinghe has over 10 years of experience in teaching biology and helping students gain admission to Sri Lanka's top state universities.",
+       "si": "පේරාදෙණිය විශ්වවිද්‍යාලයෙන් උපාධිය ලබා ඇති වෛද්‍ය චරිත මුණසිංහ, ජීව විද්‍යාව ඉගැන්වීමේ සහ ශ්‍රී ලංකාවේ ප්‍රමුඛ රාජ්‍ය විශ්වවිද්‍යාලවලට සිසුන් ඇතුළත් කිරීමට උදව් කිරීමේ වසර 10 කට වැඩි පළපුරුද්දක් ඇත."
+      }
+     }
+    },
+    {
+     "key": "highlights",
+     "type": "highlights",
+     "content": {
+      "highlights": {
+       "en": "Highlights",
+       "si": "ප්‍රධාන විශේෂාංග"
+      },
+      "title": {
+       "en": "Featuring Key Highlights",
+       "si": "අදාල විශේෂාංග"
+      },
+      "description": {
+       "en": "Discover the latest highlights, schedules, and topics from our classes. These showcase important events, learning opportunities, and updates for students.",
+       "si": "අපගේ පන්තිවල නවතම ප්‍රධාන සිදුවීම්, කාලසටහන් සහ විෂයයන් සොයා බලන්න. මෙයින් සිසුන් සඳහා ඉගෙනුම් අවස්ථා, වැදගත් සිදුවීම් සහ යාවත්කාලීන තොරතුරු ලබා ගත හැක."
+      }
+     }
+    },
+    {
+     "key": "contact",
+     "type": "contact",
+     "content": {
+      "intro": {
+       "en": "At BioZone, we’re happy to help with any inquiries or feedback. Please fill out the form below, and we’ll get back to you as soon as possible!",
+       "si": "BioZone හි අප ඔබගේ ඕනෑම විමසීමක් සඳහා මගපෙන්වීම ලබාදීමට සූදානම්! පහත පෝරමය පුරවා තබන්න, හැකි ඉක්මනින් අපි ඔබට පිලිතුරු ලබා දෙන්නෙමු!"
+      },
+      "nameLabel": {
+       "en": "Enter your name",
+       "si": "නම"
+      },
+      "emailLabel": {
+       "en": "Enter your email address",
+       "si": "විද්‍යුත් තැපෑල් ලිපිනය"
+      },
+      "subjectLabel": {
+       "en": "Subject",
+       "si": "විෂය"
+      },
+      "messageLabel": {
+       "en": "Message",
+       "si": "පණිවිඩය"
+      },
+      "clearButton": {
+       "en": "Clear",
+       "si": "මකන්න"
+      },
+      "submitButton": {
+       "en": "Submit",
+       "si": "ඉදිරිපත් කරන්න"
+      },
+      "heading": {
+       "en": "Get in touch",
+       "si": "අප සමග සම්බන්ධ වන්න"
+      },
+      "description": {
+       "en": "At BioZone, we’re here to assist you with any questions or feedback. Reach out to us - we’d love to hear from you!",
+       "si": "ඔබේ ජයග්‍රාහී ගමනට අත්වැල් සපයන්න BioZone කණ්ඩායම සූදානම්."
+      },
+      "emailCard": {
+       "en": "Email Us",
+       "si": "අපට විද්‍යුත් ලිපියක් යොමු කරන්න"
+      },
+      "callCard": {
+       "en": "Call Us",
+       "si": "අපට ඇමතුමක් ලබා දෙන්න"
+      },
+      "whatsappButton": {
+       "en": "Chat on Whatsapp",
+       "si": "Whatsapp මඟින් කතා කරන්න"
+      },
+      "telegramButton": {
+       "en": "Access to Telegram Group",
+       "si": "Telegram කණ්ඩායමට ප්‍රවේශය"
+      },
+      "successMessage": {
+       "en": "Email sent successfully!",
+       "si": "Email sent successfully!"
+      },
+      "errorMessage": {
+       "en": "An error occurred. Please try again later.",
+       "si": "An error occurred. Please try again later."
+      }
+     }
+    },
+    {
+     "key": "footer",
+     "type": "footer",
+     "content": {
+      "heading": {
+       "en": "Ready to Elevate Your Biology Knowledge to Global Level?",
+       "si": "ඔබගේ ජීව විද්‍යා දැනුම නව මානයකට ගෙන යාමට ඔබ සූදානම්ද?"
+      },
+      "text": {
+       "en": "Start your biology journey today!",
+       "si": "ඔබේ ජීව විද්‍යා ගමන අදම ආරම්භ කරන්න!"
+      },
+      "portalButton": {
+       "en": "Online Student Portal",
+       "si": "මාර්ගගත ශිෂ්‍ය පෝර්ටලය"
+      },
+      "timetableButton": {
+       "en": "View Timetables",
+       "si": "කාලසටහන් බලන්න"
+      },
+      "image": {
+       "url": "/uploads/original-077.jpg",
+       "alt": ""
+      },
+      "navigationHeading": {
+       "en": "Navigation",
+       "si": "සංචාලනය"
+      },
+      "socialsHeading": {
+       "en": "Socials",
+       "si": "සමාජ මාධ්‍ය"
+      },
+      "featuresHeading": {
+       "en": "Features",
+       "si": "විශේෂාංග"
+      },
+      "newsletter": {
+       "en": "Stay tuned with the latest news and offers! Send us your email, and we'll keep you informed.",
+       "si": "විද්‍යුත් තැපෑල ඔස්සේ නවතම පුවත් සහ දීමනා පිළිබඳ යාවත්කාලීන වන්න! ඔබගේ විද්‍යුත් තැපැල් ලිපිනය අපට ලබා දෙන්න."
+      },
+      "newsletterPlaceholder": {
+       "en": "Enter your email",
+       "si": "ඔබේ විද්‍යුත් තැපෑල ඇතුළත් කරන්න"
+      },
+      "newsletterButton": {
+       "en": "Submit",
+       "si": "ඉදිරිපත් කරන්න"
+      },
+      "newsletterSuccess": {
+       "en": "Thank you for subscribing!",
+       "si": "Thank you for subscribing!"
+      },
+      "newsletterError": {
+       "en": "An error occurred. Please try again later.",
+       "si": "An error occurred. Please try again later."
+      }
+     }
+    }
+   ]
+  },
+  "gallery": {
+   "path": "/gallery",
+   "seo": {
+    "title": "Biozone - Dr.Charitha Munasinghe",
+    "description": "Join Dr. Charitha Munasinghe's expert-led biology classes in Sri Lanka. English and Sinhala medium Advanced Level Biology classes offered in Colombo, Ratnapura, Nugegoda, and the Western Province. Providing high-quality A/L biology education for academic excellence.",
+    "keywords": "Charitha Munasinghe, Charitha Munasinha, Dr Charitha Munasinghe, Biozone, Biology class, English biology class, Biology class Sri Lanka, Biology class Colombo, Biology class Rathnapura, Biology class Nugegoda, A/L class, Advanced level biology class, best biology class, Weston province, English medium, Sinhala medium",
+    "ogTitle": "",
+    "ogDescription": "",
+    "ogImage": {
+     "url": "/uploads/original-077.jpg",
+     "alt": ""
+    },
+    "noindex": false
+   },
+   "sections": [
+    {
+     "key": "gallery-page",
+     "type": "galleryPage",
+     "content": {
+      "gallery": {
+       "en": "Gallery",
+       "si": "ගැලරිය"
+      },
+      "title": {
+       "en": "Explore the Moments",
+       "si": "සාර්ථකත්වයේ පියසටහන්"
+      },
+      "description": {
+       "en": "Witness engaging classroom sessions where learning comes alive. From interactive discussions to practical activities, see how students grow and excel.",
+       "si": "අපගේ සජීවී පන්තිවල අන්තර් ක්‍රියාකාරී ඉගෙනුම් පරිසරය ඔස්සේ සිසුන් ව තම විශිෂ්ටත්වය කරා ළඟා කරවන අයුරු අත්දකින්න."
+      },
+      "back": {
+       "en": "Back to Home",
+       "si": "මුල් පිටුවට ආපසු"
+      },
+      "inspiringMoments": {
+       "en": "Inspiring Moments",
+       "si": "සිසුන්ගේ තර්කන හැකියාවන් වැඩිදියුණු කරන සාකච්ඡා හා ප්‍රායෝගික ක්‍රියාකාරකම් වලින් සමන්විත අද්විතිය ඉගැනුම් පරිසරයක්"
+      },
+      "photos": [
+       {
+        "image": {
+         "url": "/uploads/original-1.jpg",
+         "alt": ""
+        },
+        "crop": "top",
+        "offset": 20,
+        "phoneOnly": false
+       },
+       {
+        "image": {
+         "url": "/uploads/original-8.jpg",
+         "alt": ""
+        },
+        "crop": "fill",
+        "offset": 0,
+        "phoneOnly": false
+       },
+       {
+        "image": {
+         "url": "/uploads/original-4.jpg",
+         "alt": ""
+        },
+        "crop": "fill",
+        "offset": 0,
+        "phoneOnly": false
+       },
+       {
+        "image": {
+         "url": "/uploads/original-3.jpg",
+         "alt": ""
+        },
+        "crop": "fill",
+        "offset": 0,
+        "phoneOnly": false
+       },
+       {
+        "image": {
+         "url": "/uploads/original-2.jpg",
+         "alt": ""
+        },
+        "crop": "fill",
+        "offset": 0,
+        "phoneOnly": false
+       },
+       {
+        "image": {
+         "url": "/uploads/original-4.jpg",
+         "alt": ""
+        },
+        "crop": "top",
+        "offset": 80,
+        "phoneOnly": false
+       },
+       {
+        "image": {
+         "url": "/uploads/original-2.jpg",
+         "alt": ""
+        },
+        "crop": "fill",
+        "offset": 0,
+        "phoneOnly": false
+       },
+       {
+        "image": {
+         "url": "/uploads/original-5.jpg",
+         "alt": ""
+        },
+        "crop": "top",
+        "offset": 96,
+        "phoneOnly": false
+       },
+       {
+        "image": {
+         "url": "/uploads/original-6.jpg",
+         "alt": ""
+        },
+        "crop": "top",
+        "offset": 0,
+        "phoneOnly": false
+       },
+       {
+        "image": {
+         "url": "/uploads/original-7.jpg",
+         "alt": ""
+        },
+        "crop": "fill",
+        "offset": 0,
+        "phoneOnly": false
+       },
+       {
+        "image": {
+         "url": "/uploads/original-10.jpg",
+         "alt": ""
+        },
+        "crop": "fill",
+        "offset": 0,
+        "phoneOnly": false
+       },
+       {
+        "image": {
+         "url": "/uploads/original-11.jpg",
+         "alt": ""
+        },
+        "crop": "fill",
+        "offset": 0,
+        "phoneOnly": false
+       },
+       {
+        "image": {
+         "url": "/uploads/original-12.jpg",
+         "alt": ""
+        },
+        "crop": "fill",
+        "offset": 0,
+        "phoneOnly": false
+       },
+       {
+        "image": {
+         "url": "/uploads/original-13.jpg",
+         "alt": ""
+        },
+        "crop": "fill",
+        "offset": 0,
+        "phoneOnly": false
+       },
+       {
+        "image": {
+         "url": "/uploads/original-14.jpg",
+         "alt": ""
+        },
+        "crop": "top",
+        "offset": 20,
+        "phoneOnly": false
+       },
+       {
+        "image": {
+         "url": "/uploads/original-30.jpg",
+         "alt": ""
+        },
+        "crop": "fill",
+        "offset": 0,
+        "phoneOnly": false
+       },
+       {
+        "image": {
+         "url": "/uploads/original-16.jpg",
+         "alt": ""
+        },
+        "crop": "fill",
+        "offset": 0,
+        "phoneOnly": false
+       },
+       {
+        "image": {
+         "url": "/uploads/original-17.jpg",
+         "alt": ""
+        },
+        "crop": "top",
+        "offset": 40,
+        "phoneOnly": false
+       },
+       {
+        "image": {
+         "url": "/uploads/original-18.jpg",
+         "alt": ""
+        },
+        "crop": "fill",
+        "offset": 0,
+        "phoneOnly": false
+       },
+       {
+        "image": {
+         "url": "/uploads/original-19.jpg",
+         "alt": ""
+        },
+        "crop": "top",
+        "offset": 0,
+        "phoneOnly": false
+       },
+       {
+        "image": {
+         "url": "/uploads/original-20.jpg",
+         "alt": ""
+        },
+        "crop": "fill",
+        "offset": 0,
+        "phoneOnly": false
+       },
+       {
+        "image": {
+         "url": "/uploads/original-21.jpg",
+         "alt": ""
+        },
+        "crop": "top",
+        "offset": 96,
+        "phoneOnly": false
+       },
+       {
+        "image": {
+         "url": "/uploads/original-26.jpg",
+         "alt": ""
+        },
+        "crop": "top",
+        "offset": 112,
+        "phoneOnly": false
+       },
+       {
+        "image": {
+         "url": "/uploads/original-23.jpg",
+         "alt": ""
+        },
+        "crop": "fill",
+        "offset": 0,
+        "phoneOnly": false
+       },
+       {
+        "image": {
+         "url": "/uploads/original-24.jpg",
+         "alt": ""
+        },
+        "crop": "fill",
+        "offset": 0,
+        "phoneOnly": false
+       },
+       {
+        "image": {
+         "url": "/uploads/original-22.jpg",
+         "alt": ""
+        },
+        "crop": "fill",
+        "offset": 0,
+        "phoneOnly": false
+       },
+       {
+        "image": {
+         "url": "/uploads/original-2.jpg",
+         "alt": ""
+        },
+        "crop": "fill",
+        "offset": 0,
+        "phoneOnly": false
+       },
+       {
+        "image": {
+         "url": "/uploads/original-27.jpg",
+         "alt": ""
+        },
+        "crop": "top",
+        "offset": 144,
+        "phoneOnly": false
+       },
+       {
+        "image": {
+         "url": "/uploads/original-28.jpg",
+         "alt": ""
+        },
+        "crop": "top",
+        "offset": 20,
+        "phoneOnly": false
+       },
+       {
+        "image": {
+         "url": "/uploads/original-29.jpg",
+         "alt": ""
+        },
+        "crop": "fill",
+        "offset": 0,
+        "phoneOnly": false
+       },
+       {
+        "image": {
+         "url": "/uploads/original-15.jpg",
+         "alt": ""
+        },
+        "crop": "fill",
+        "offset": 0,
+        "phoneOnly": false
+       },
+       {
+        "image": {
+         "url": "/uploads/original-31.jpg",
+         "alt": ""
+        },
+        "crop": "fill",
+        "offset": 0,
+        "phoneOnly": false
+       },
+       {
+        "image": {
+         "url": "/uploads/original-32.jpg",
+         "alt": ""
+        },
+        "crop": "fill",
+        "offset": 0,
+        "phoneOnly": false
+       },
+       {
+        "image": {
+         "url": "/uploads/original-33.jpg",
+         "alt": ""
+        },
+        "crop": "bottom",
+        "offset": 80,
+        "phoneOnly": false
+       },
+       {
+        "image": {
+         "url": "/uploads/original-34.jpg",
+         "alt": ""
+        },
+        "crop": "fill",
+        "offset": 0,
+        "phoneOnly": false
+       },
+       {
+        "image": {
+         "url": "/uploads/original-35.jpg",
+         "alt": ""
+        },
+        "crop": "top",
+        "offset": 96,
+        "phoneOnly": false
+       },
+       {
+        "image": {
+         "url": "/uploads/original-36.jpg",
+         "alt": ""
+        },
+        "crop": "fill",
+        "offset": 0,
+        "phoneOnly": false
+       },
+       {
+        "image": {
+         "url": "/uploads/original-37.jpg",
+         "alt": ""
+        },
+        "crop": "top",
+        "offset": 0,
+        "phoneOnly": false
+       },
+       {
+        "image": {
+         "url": "/uploads/original-38.jpg",
+         "alt": ""
+        },
+        "crop": "fill",
+        "offset": 0,
+        "phoneOnly": false
+       },
+       {
+        "image": {
+         "url": "/uploads/original-39.jpg",
+         "alt": ""
+        },
+        "crop": "top",
+        "offset": 0,
+        "phoneOnly": false
+       },
+       {
+        "image": {
+         "url": "/uploads/original-40.jpg",
+         "alt": ""
+        },
+        "crop": "fill",
+        "offset": 0,
+        "phoneOnly": false
+       },
+       {
+        "image": {
+         "url": "/uploads/original-41.jpg",
+         "alt": ""
+        },
+        "crop": "fill",
+        "offset": 0,
+        "phoneOnly": false
+       },
+       {
+        "image": {
+         "url": "/uploads/original-9.jpg",
+         "alt": ""
+        },
+        "crop": "fill",
+        "offset": 0,
+        "phoneOnly": true
+       },
+       {
+        "image": {
+         "url": "/uploads/original-25.jpg",
+         "alt": ""
+        },
+        "crop": "fill",
+        "offset": 0,
+        "phoneOnly": true
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ "nav": {
+  "header": [
+   {
+    "label": {
+     "en": "Home",
+     "si": "මුල් පිටුව"
+    },
+    "url": "#hero",
+    "newTab": false
+   },
+   {
+    "label": {
+     "en": "Locations",
+     "si": "ආයතන"
+    },
+    "url": "#locations",
+    "newTab": false
+   },
+   {
+    "label": {
+     "en": "Gallery",
+     "si": "ගැලරිය"
+    },
+    "url": "#gallery",
+    "newTab": false
+   },
+   {
+    "label": {
+     "en": "Contact us",
+     "si": "විමසීම්"
+    },
+    "url": "#contact",
+    "newTab": false
+   }
+  ],
+  "footer": [
+   {
+    "label": {
+     "en": "Home",
+     "si": "මුල් පිටුව"
+    },
+    "url": "#hero",
+    "newTab": false
+   },
+   {
+    "label": {
+     "en": "Gallery",
+     "si": "ගැලරිය"
+    },
+    "url": "#gallery",
+    "newTab": false
+   },
+   {
+    "label": {
+     "en": "Location",
+     "si": "ආයතන"
+    },
+    "url": "#locations",
+    "newTab": false
+   },
+   {
+    "label": {
+     "en": "Contact us",
+     "si": "විමසීම්"
+    },
+    "url": "#contact",
+    "newTab": false
+   }
+  ],
+  "features": [
+   {
+    "label": {
+     "en": "Timetable",
+     "si": "කාලසටහන්"
+    },
+    "url": "#locations",
+    "newTab": false
+   },
+   {
+    "label": {
+     "en": "Resources",
+     "si": "සම්පත්"
+    },
+    "url": "#locations",
+    "newTab": false
+   },
+   {
+    "label": {
+     "en": "Photos",
+     "si": "ඡායාරූප"
+    },
+    "url": "https://klnaclk-my.sharepoint.com/:f:/g/personal/yashodh-ec20066_stu_kln_ac_lk/EnJoMtny3zNEhKQP5H5ds5EBjE5DJT-hi-mH_0MBSQxT8w?e=mHz7bl",
+    "newTab": true
+   }
+  ]
+ },
+ "locations": [
+  {
+   "id": "6b2261c4a1085615b4da3bf0",
+   "name": {
+    "en": "SyZyGy Nugegoda - Sinhala Medium",
+    "si": "SyZyGy නුගේගොඩ - සිංහල මාධ්‍ය"
+   },
+   "address": {
+    "en": "43/43, Walawwatta Road, Gangodawila, Nugegoda",
+    "si": "43/43, වලව්වත්ත පාර, ගංගොඩවිල, නුගේගොඩ"
+   },
+   "mapUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3961.2482715062724!2d79.89619397584075!3d6.860820519149782!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ae25a60e9bcaeeb%3A0xac9e2420bc3ea627!2sSyzygy%20Nugegoda!5e0!3m2!1sen!2slk!4v1767513281431!5m2!1sen!2slk",
+   "image": {
+    "url": "/uploads/original-066.jpg",
+    "alt": ""
+   },
+   "classes": [
+    {
+     "category": {
+      "en": "Theory",
+      "si": "Theory"
+     },
+     "year": "2027",
+     "medium": "sinhala",
+     "day": "Saturday",
+     "date": "",
+     "description": {
+      "en": "",
+      "si": ""
+     },
+     "time": "8:00 AM - 12:00 PM"
+    },
+    {
+     "category": {
+      "en": "Theory",
+      "si": "Theory"
+     },
+     "year": "2026",
+     "medium": "sinhala",
+     "day": "Saturday",
+     "date": "",
+     "description": {
+      "en": "",
+      "si": ""
+     },
+     "time": "1:00 PM - 5:00 PM"
+    },
+    {
+     "category": {
+      "en": "Paper Class",
+      "si": "Paper Class"
+     },
+     "year": "2026",
+     "medium": "sinhala",
+     "day": "Friday",
+     "date": "",
+     "description": {
+      "en": "",
+      "si": ""
+     },
+     "time": "3:00 PM - 6:00 PM"
+    },
+    {
+     "category": {
+      "en": "Paper Writing",
+      "si": "Paper Writing"
+     },
+     "year": "2026",
+     "medium": "sinhala",
+     "day": "Saturday",
+     "date": "",
+     "description": {
+      "en": "",
+      "si": ""
+     },
+     "time": "10:00 AM - 12:30 PM"
+    },
+    {
+     "category": {
+      "en": "Paper Writing",
+      "si": "Paper Writing"
+     },
+     "year": "2026",
+     "medium": "sinhala",
+     "day": "Wednesday",
+     "date": "",
+     "description": {
+      "en": "",
+      "si": ""
+     },
+     "time": "3:00 PM - 5:30 PM"
+    },
+    {
+     "category": {
+      "en": "Paper Writing",
+      "si": "Paper Writing"
+     },
+     "year": "2026",
+     "medium": "sinhala",
+     "day": "Thursday",
+     "date": "",
+     "description": {
+      "en": "",
+      "si": ""
+     },
+     "time": "3:00 PM - 5:30 PM"
+    }
+   ]
+  },
+  {
+   "id": "6b2261c4a1085615b4da3bf7",
+   "name": {
+    "en": "Sigma + SyZyGy Kirulapone - English Medium",
+    "si": "Sigma + SyZyGy කිරුළපන - English Medium"
+   },
+   "address": {
+    "en": "70 High Level Rd, Colombo 00600 (Kirulapone)",
+    "si": "70 හයිලෙවල් පාර, කොළඹ 00600 (කිරුළපන)"
+   },
+   "mapUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1400.4533385964862!2d79.86990923078925!3d6.880994340130086!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ae25bcbc7cfa4b7%3A0xe85c3af540752231!2sSigma%20Educational%20Institute!5e0!3m2!1sen!2slk!4v1767513371187!5m2!1sen!2slk",
+   "image": {
+    "url": "/uploads/original-35.jpg",
+    "alt": ""
+   },
+   "classes": [
+    {
+     "category": {
+      "en": "Theory",
+      "si": "Theory"
+     },
+     "year": "2027",
+     "medium": "english",
+     "day": "Tuesday",
+     "date": "",
+     "description": {
+      "en": "",
+      "si": ""
+     },
+     "time": "3:00 PM - 7:30 PM"
+    },
+    {
+     "category": {
+      "en": "Theory (Group 1)",
+      "si": "Theory (Group 1)"
+     },
+     "year": "2026",
+     "medium": "english",
+     "day": "Monday",
+     "date": "",
+     "description": {
+      "en": "",
+      "si": ""
+     },
+     "time": "3:00 PM - 8:00 PM"
+    },
+    {
+     "category": {
+      "en": "Theory (Group 2)",
+      "si": "Theory (Group 2)"
+     },
+     "year": "2026",
+     "medium": "english",
+     "day": "Thursday",
+     "date": "",
+     "description": {
+      "en": "",
+      "si": ""
+     },
+     "time": "3:00 PM - 8:00 PM"
+    },
+    {
+     "category": {
+      "en": "Paper Class",
+      "si": "Paper Class"
+     },
+     "year": "2026",
+     "medium": "english",
+     "day": "Friday",
+     "date": "",
+     "description": {
+      "en": "",
+      "si": ""
+     },
+     "time": "3:00 PM - 6:00 PM"
+    },
+    {
+     "category": {
+      "en": "Paper Writing",
+      "si": "Paper Writing"
+     },
+     "year": "2026",
+     "medium": "english",
+     "day": "Sunday",
+     "date": "",
+     "description": {
+      "en": "",
+      "si": ""
+     },
+     "time": "8:00 AM - 10:30 AM"
+    },
+    {
+     "category": {
+      "en": "Paper Writing",
+      "si": "Paper Writing"
+     },
+     "year": "2026",
+     "medium": "english",
+     "day": "Sunday",
+     "date": "",
+     "description": {
+      "en": "",
+      "si": ""
+     },
+     "time": "1:00 PM - 3:30 PM"
+    },
+    {
+     "category": {
+      "en": "Paper Writing",
+      "si": "Paper Writing"
+     },
+     "year": "2026",
+     "medium": "english",
+     "day": "Monday",
+     "date": "",
+     "description": {
+      "en": "",
+      "si": ""
+     },
+     "time": "12:00 PM - 2:30 PM"
+    },
+    {
+     "category": {
+      "en": "Paper Writing",
+      "si": "Paper Writing"
+     },
+     "year": "2026",
+     "medium": "english",
+     "day": "Tuesday",
+     "date": "",
+     "description": {
+      "en": "",
+      "si": ""
+     },
+     "time": "3:00 PM - 5:30 PM"
+    },
+    {
+     "category": {
+      "en": "Paper Writing",
+      "si": "Paper Writing"
+     },
+     "year": "2026",
+     "medium": "english",
+     "day": "Thursday",
+     "date": "",
+     "description": {
+      "en": "",
+      "si": ""
+     },
+     "time": "12:00 PM - 2:30 PM"
+    }
+   ]
+  },
+  {
+   "id": "6b2261c4a1085615b4da3c01",
+   "name": {
+    "en": "Online Classes (Sinhala & English)",
+    "si": "Online Classes (සියලුම පන්ති)"
+   },
+   "address": {
+    "en": "Online via Zoom/Teams",
+    "si": "Online via Zoom/Teams"
+   },
+   "mapUrl": "",
+   "image": {
+    "url": "/uploads/original-5.jpg",
+    "alt": ""
+   },
+   "classes": [
+    {
+     "category": {
+      "en": "Theory",
+      "si": "Theory"
+     },
+     "year": "2027",
+     "medium": "sinhala",
+     "day": "Saturday",
+     "date": "",
+     "description": {
+      "en": "",
+      "si": ""
+     },
+     "time": "8:00 AM - 12:00 PM"
+    },
+    {
+     "category": {
+      "en": "Theory",
+      "si": "Theory"
+     },
+     "year": "2026",
+     "medium": "sinhala",
+     "day": "Saturday",
+     "date": "",
+     "description": {
+      "en": "",
+      "si": ""
+     },
+     "time": "1:00 PM - 5:00 PM"
+    },
+    {
+     "category": {
+      "en": "Paper Class",
+      "si": "Paper Class"
+     },
+     "year": "2026",
+     "medium": "sinhala",
+     "day": "Friday",
+     "date": "",
+     "description": {
+      "en": "",
+      "si": ""
+     },
+     "time": "3:00 PM - 6:00 PM"
+    },
+    {
+     "category": {
+      "en": "Theory",
+      "si": "Theory"
+     },
+     "year": "2027",
+     "medium": "english",
+     "day": "Tuesday",
+     "date": "",
+     "description": {
+      "en": "",
+      "si": ""
+     },
+     "time": "3:00 PM - 7:30 PM"
+    },
+    {
+     "category": {
+      "en": "Theory",
+      "si": "Theory"
+     },
+     "year": "2026",
+     "medium": "english",
+     "day": "Monday",
+     "date": "",
+     "description": {
+      "en": "",
+      "si": ""
+     },
+     "time": "3:00 PM - 8:00 PM"
+    },
+    {
+     "category": {
+      "en": "Paper Class",
+      "si": "Paper Class"
+     },
+     "year": "2026",
+     "medium": "english",
+     "day": "Friday",
+     "date": "",
+     "description": {
+      "en": "",
+      "si": ""
+     },
+     "time": "3:00 PM - 6:30 PM"
+    }
+   ]
+  },
+  {
+   "id": "6b2261c4a1085615b4da3c08",
+   "name": {
+    "en": "Sisulka - Ratnapura",
+    "si": "Sisulka - රත්නපුර"
+   },
+   "address": {
+    "en": "Ratnapura",
+    "si": "රත්නපුර"
+   },
+   "mapUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3962.6858930514654!2d80.39503097584023!3d6.685775921254513!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ae3bf1046dd5875%3A0xf53cf310303192e4!2sSisulka%20Higher%20Educational%20Institute!5e0!3m2!1sen!2slk!4v1768239682209!5m2!1sen!2slk",
+   "image": {
+    "url": "/uploads/original-4.jpg",
+    "alt": ""
+   },
+   "classes": [
+    {
+     "category": {
+      "en": "Theory",
+      "si": "Theory"
+     },
+     "year": "2027",
+     "medium": "sinhala",
+     "day": "Sunday",
+     "date": "",
+     "description": {
+      "en": "",
+      "si": ""
+     },
+     "time": "8:00 AM - 12:00 PM"
+    },
+    {
+     "category": {
+      "en": "Theory",
+      "si": "Theory"
+     },
+     "year": "2026",
+     "medium": "sinhala",
+     "day": "Sunday",
+     "date": "",
+     "description": {
+      "en": "",
+      "si": ""
+     },
+     "time": "1:00 PM - 5:00 PM"
+    },
+    {
+     "category": {
+      "en": "Paper Class",
+      "si": "Paper Class"
+     },
+     "year": "2026",
+     "medium": "sinhala",
+     "day": "Monday",
+     "date": "",
+     "description": {
+      "en": "",
+      "si": ""
+     },
+     "time": "8:00 AM - 3:30 PM"
+    },
+    {
+     "category": {
+      "en": "Paper Writing",
+      "si": "Paper Writing"
+     },
+     "year": "2026",
+     "medium": "sinhala",
+     "day": "Wednesday",
+     "date": "",
+     "description": {
+      "en": "",
+      "si": ""
+     },
+     "time": "3:00 PM - 5:30 PM"
+    },
+    {
+     "category": {
+      "en": "Paper Writing",
+      "si": "Paper Writing"
+     },
+     "year": "2026",
+     "medium": "sinhala",
+     "day": "Thursday",
+     "date": "",
+     "description": {
+      "en": "",
+      "si": ""
+     },
+     "time": "3:00 PM - 5:30 PM"
+    }
+   ]
+  }
+ ],
+ "posts": {
+  "announcement": [
+   {
+    "id": "6b2261c4a1085615b4da3c19",
+    "title": {
+     "en": "New classes",
+     "si": "New classes"
+    },
+    "body": {
+     "en": "",
+     "si": ""
+    },
+    "showText": false,
+    "image": {
+     "url": "/uploads/original-newclasses.jpg",
+     "alt": ""
+    },
+    "publishAt": "2026-02-18T15:35:29.000Z"
+   }
+  ],
+  "highlight": []
+ }
+}
