@@ -69,7 +69,7 @@ The Node app serves everything, and nginx passes the domain to it. Other website
 
    location @static {
        root /path/to/project/frontend/dist;
-       try_files $uri /index.html;
+       try_files $uri /index.html =502;
    }
    ```
 
