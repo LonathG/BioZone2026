@@ -20,6 +20,16 @@ export default {
         primaryHover2: "#1F9F9A", // Primary gradian Green Colour 2
         accent: "#F59E0B", //  Secondary Green Colour
         background: "#EFEFEF", // Custom background color
+        // Dashboard
+        ink: "#1D2B26",
+        muted: "#56675F",
+        line: "#D9E4DE",
+        field: "#8FA39A", // Field borders, dark enough to be seen
+        paper: "#F4F8F6",
+        panel: "#FDFEFD",
+        leaf: { DEFAULT: "#0B7A58", dark: "#086046", soft: "#E1F2EA" },
+        danger: { DEFAULT: "#B3261E", soft: "#FBEAE8" },
+        warn: { DEFAULT: "#7A5000", soft: "#FCF1D8" },
       },
       spacing: {
         // Custom spacing (padding, margin, etc.)

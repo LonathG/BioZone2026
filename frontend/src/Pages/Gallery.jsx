@@ -4,6 +4,7 @@ import "react-photo-view/dist/react-photo-view.css";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import { useCms } from "../cms";
+import TextSection from "../Components/TextSection";
 import Picture from "../Components/Elements/Picture";
 
 const tileStyle = "bg-gray-100 shadow ring-1 ring-inset ring-gray-200 overflow-hidden";
@@ -150,7 +151,14 @@ export default function Gallery() {
 					</div>
 				</div>
 			</nav>
-			{sections.map(({ key, type, content }) => (type === "galleryPage" ? <PhotoGallery key={key} content={content} /> : null))}
+			{sections.map(({ key, type, content }) => {
+				const Section = { galleryPage: PhotoGallery, richText: TextSection }[type];
+				return Section ? (
+					<div key={key} id={key}>
+						<Section content={content} />
+					</div>
+				) : null;
+			})}
 		</>
 	);
 }

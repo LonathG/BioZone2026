@@ -35,7 +35,11 @@ const Home = () => {
 	const { hash } = useLocation();
 
 	useEffect(() => {
-		if (hash) scrollToSection(hash.slice(1));
+		if (!hash) return undefined;
+		scrollToSection(hash.slice(1));
+		// Once more when the images above have taken their space
+		const timer = setTimeout(() => scrollToSection(hash.slice(1)), 1200);
+		return () => clearTimeout(timer);
 	}, [hash]);
 
 	return (

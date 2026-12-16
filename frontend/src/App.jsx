@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect } from "react";
-import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
+import { createBrowserRouter, Navigate, Route, RouterProvider, Routes, useLocation } from "react-router-dom";
 import { Toaster } from "react-hot-toast";
 import { CmsProvider, useCms } from "./cms";
 import PreLoader from "./Components/PreLoader";
@@ -44,27 +44,31 @@ function Website() {
 	);
 }
 
+const AppRoutes = () => (
+	<Routes>
+		<Route
+			path="/admin/*"
+			element={
+				<Suspense fallback={<p className="p-10 text-center text-gray-600">Loading...</p>}>
+					<AdminApp />
+				</Suspense>
+			}
+		/>
+		<Route
+			path="*"
+			element={
+				<CmsProvider>
+					<Website />
+				</CmsProvider>
+			}
+		/>
+	</Routes>
+);
+
+// A data router, because the dashboard must be able to stop a page change
+// when there are unsaved edits.
+const router = createBrowserRouter([{ path: "*", element: <AppRoutes /> }]);
+
 export default function App() {
-	return (
-		<BrowserRouter>
-			<Routes>
-				<Route
-					path="/admin/*"
-					element={
-						<Suspense fallback={<p className="p-10 text-center text-gray-600">Loading...</p>}>
-							<AdminApp />
-						</Suspense>
-					}
-				/>
-				<Route
-					path="*"
-					element={
-						<CmsProvider>
-							<Website />
-						</CmsProvider>
-					}
-				/>
-			</Routes>
-		</BrowserRouter>
-	);
+	return <RouterProvider router={router} />;
 }
