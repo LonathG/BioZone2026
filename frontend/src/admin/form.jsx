@@ -215,7 +215,7 @@ const ListField = ({ field, value = [], onChange, errors, path }) => {
 										type="button"
 										aria-expanded={expanded}
 										onClick={() => setOpen(expanded ? null : index)}
-										className="flex min-h-[44px] min-w-0 flex-1 items-center gap-3 rounded-lg text-left text-[15px] hover:text-leaf-dark"
+										className="flex min-h-[44px] min-w-[70%] flex-1 sm:min-w-0 items-center gap-3 rounded-lg text-left text-[15px] hover:text-leaf-dark"
 									>
 										{picture && <Thumb file={file} className="h-12 w-16 shrink-0 rounded object-cover" />}
 										<span className="min-w-0 flex-1 truncate">
