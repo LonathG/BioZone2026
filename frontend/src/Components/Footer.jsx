@@ -1,87 +1,35 @@
-import React, { useState, useEffect } from "react";
-import Logo from "../Assest/Web_Images/Logo.png";
-import Img1 from "../Assest/Web_Images/077.jpg";
+import { useState } from "react";
 import { IoArrowForward } from "react-icons/io5";
-import {
-  SubmitButton,
-  SecondaryButton,
-  PrimaryButton,
-} from "./Elements/Buttons";
-import bgimg from "../Assest/Web_Images/Bg Plexus.png";
-import content from "../content/footerContent";
 import { motion } from "framer-motion";
 import toast from "react-hot-toast";
-import axios from "axios";
+import { useCms } from "../cms";
+import { post } from "../api";
+import { scrollToSection, SiteLink } from "../links";
+import Picture from "./Elements/Picture";
 
-const Footer = ({ homeRef, locationsRef, galleryRef, contactRef }) => {
-  const [language, setLanguage] = useState("en");
+const Footer = ({ content }) => {
+  const { settings, nav } = useCms();
   const [email, setEmail] = useState("");
-
-  useEffect(() => {
-    const savedLanguage = localStorage.getItem("language");
-    if (savedLanguage) {
-      setLanguage(savedLanguage);
-    }
-  }, []);
 
   const handleNewsletterSubmit = async (e) => {
     e.preventDefault();
     if (!email) {
       toast.error("Please enter a valid email address.");
       return;
-    } else {
-      try {
-        const response = await axios.post(
-          "http://localhost:3080/api/send-email",
-          {
-            from: email,
-            to: "info@charithamunasinghe.lk", // Replace with actual email
-            subject: "Subscription for BioZone",
-            text: `${email} is Subscription for BioZone`,
-          }
-        );
-
-        if (response.status === 200) {
-          toast.success("Thank you for subscribing!");
-          setEmail("");
-        } else {
-          toast.error("Failed on Subscription. Please try again later.");
-          console.log(response);
-        }
-      } catch (error) {
-        toast.error("An error occurred. Please try again later.");
-        console.error(error);
-      }
+    }
+    try {
+      await post("/api/newsletter", { email });
+      toast.success(content.newsletterSuccess);
+      setEmail("");
+    } catch (error) {
+      toast.error(error.status === 400 ? error.message : content.newsletterError);
     }
   };
 
-  const scrollToSection = (sectionRef) => {
-    window.scrollTo({
-      top: sectionRef.current.offsetTop,
-      behavior: "smooth",
-    });
-  };
-
-  const currentContent = content[language];
-  const sectionRefs = [homeRef, galleryRef, locationsRef, contactRef];
-  const socialLinks = [
-    "https://web.facebook.com/p/DrCharitha-Munasinghe-100064107070329/",
-    "https://www.instagram.com/dr.charithamunasinghe/?hl=en",
-    "https://www.youtube.com/@dr.charithamunasinghe2336",
-    "https://www.tiktok.com/@dr.charitha_munasinghe",
-  ];
-
   return (
     <div
-      className={`relative flex flex-col w-full items-center justify-center overflow-hidden ${
-        language === "si" ? "font-indumathi" : ""
-      }`}
+      className={`relative flex flex-col w-full items-center justify-center overflow-hidden`}
     >
-      {/* <img
-				src={bgimg}
-				alt="bgimage"
-				className="absolute bottom-0 lg:translate-y-2/3 -translate-y-1/6 left-10 lg:left-40 -rotate-[15deg] transform scale-y-[-1] h-[60%] -z-10 animate-orbit3"
-			/> */}
 
       <div className="flex items-center justify-center -mb-5 lg:mb-0 ">
         <motion.div
@@ -94,20 +42,10 @@ const Footer = ({ homeRef, locationsRef, galleryRef, contactRef }) => {
           {/* Text Section */}
           <div className="max-w-lg mb-8 md:text-left md:mb-0 w-auto md:w-2/6">
             <h2 className="font-reddit mb-4 text-3xl font-medium lg:font-semibold text-gray-[#606060] px-1 md:text-left sm:text-left  lg:text-left text-center md:font-semibold md:text-[30px] lg:text-3xl">
-              {currentContent.readyToElevate}
-              {
-                <span
-                  className={`${language === "si" ? "font-poppins" : "hidden"}`}
-                >
-                  ?
-                </span>
-              }
+              {content.heading}
             </h2>
             <p className="mb-6 font-poppins  text-primarytext3 text-[14px] lg:text-l md:text-left text-center lg:text-left">
-              {currentContent.startJourney}
-              <span className={`${language === "si" ? "font-poppins" : ""}`}>
-                !
-              </span>
+              {content.text}
             </p>
             {/* Buttons */}
             <div className="flex flex-col w-full lg:flex-row gap-2 lg:gap-5">
@@ -115,22 +53,19 @@ const Footer = ({ homeRef, locationsRef, galleryRef, contactRef }) => {
                 <button
                   className="flex flex-row items-center justify-center text-primarytextwhite bg-gradient-to-r from-primary1 to-primary2  hover:scale-[1.02] rounded-[8px] lg:h-[48px] lg:w-[228px] h-[42px] w-[92vw] hover:text-white transition-all duration-200"
                   onClick={() =>
-                    window.open(
-                      "https://charithamunasinghe.com/login",
-                      "_blank"
-                    )
+                    window.open(settings.portalUrl, "_blank")
                   }
                 >
-                  {currentContent.onlineStudentPortal}
+                  {content.portalButton}
                   <IoArrowForward className="ml-2 w-6 h-6 mb-[0.5]" />
                 </button>
               </div>
               <div className="flex items-center justify-center">
                 <button
                   className="text-primary1 border-2 bg-white border-primary1  hover:scale-[1.02] rounded-[8px] lg:h-[48px] lg:w-[156px] h-[42px] w-[92vw] hover:text-primaryHover2 transition-all duration-200"
-                  onClick={() => scrollToSection(locationsRef)}
+                  onClick={() => scrollToSection("locations")}
                 >
-                  {currentContent.viewTimetables}
+                  {content.timetableButton}
                 </button>
               </div>
             </div>
@@ -138,7 +73,7 @@ const Footer = ({ homeRef, locationsRef, galleryRef, contactRef }) => {
 
           {/* Image Section */}
           <div className="flex justify-center w-full md:w-1/2">
-            <img src={Img1} alt="CTA Image" className="rounded-lg shadow-lg" />
+            <Picture image={content.image} className="rounded-lg shadow-lg" />
           </div>
         </motion.div>
       </div>
@@ -151,18 +86,19 @@ const Footer = ({ homeRef, locationsRef, galleryRef, contactRef }) => {
               {/* Navigation Section */}
               <div className="text-center lg:-mt-5 lg:text-left md:text-center">
                 <h3 className="mb-2 font-[00] text-primary3">
-                  {currentContent.navigation}
+                  {content.navigationHeading}
                 </h3>
                 <ul className="space-y-2 pt-1 lg:pt-3 text-primarytext3 text-[13px] lg:text-[14px] font-thin">
-                  {currentContent.navLinks.map((link, index) => (
+                  {nav.footer.map((link, index) => (
                     <li key={index}>
-                      <a
-                        onClick={() => scrollToSection(sectionRefs[index])}
+                      <SiteLink
+                        url={link.url}
+                        newTab={link.newTab}
                         className="relative hover:text-primary3 group cursor-pointer"
                       >
-                        {link}
+                        {link.label}
                         <span className="absolute left-0 bottom-0 w-0 h-0.5 bg-primary3 transition-all duration-300 group-hover:w-full"></span>
-                      </a>
+                      </SiteLink>
                     </li>
                   ))}
                 </ul>
@@ -171,20 +107,19 @@ const Footer = ({ homeRef, locationsRef, galleryRef, contactRef }) => {
               {/* Socials Section */}
               <div className="text-center lg:-mt-5 lg:text-left md:text-center">
                 <h3 className="mb-2 font-[400] text-primary3">
-                  {currentContent.socials}
+                  {content.socialsHeading}
                 </h3>
                 <ul className="space-y-2 pt-1 lg:pt-3 text-primarytext3 text-[13px] lg:text-[14px] font-thin">
-                  {socialLinks.map((link, index) => (
+                  {settings.socials.map((link, index) => (
                     <li key={index}>
-                      <a
-                        href={link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="relative hover:text-primary3 group"
+                      <SiteLink
+                        url={link.url}
+                        newTab={true}
+                        className="relative hover:text-primary3 group cursor-pointer"
                       >
-                        {currentContent.socialLinks[index]}
+                        {link.label}
                         <span className="absolute left-0 bottom-0 w-0 h-0.5 bg-primary3 transition-all duration-300 group-hover:w-full"></span>
-                      </a>
+                      </SiteLink>
                     </li>
                   ))}
                 </ul>
@@ -193,41 +128,19 @@ const Footer = ({ homeRef, locationsRef, galleryRef, contactRef }) => {
               {/* Features Section */}
               <div className="text-center col-span-2 md:col-span-1 lg:col-span-1 lg:-mt-5 mb-2 lg:text-left md:text-center mt-6 md:mt-0">
                 <h3 className="mb-2 font-[400] text-primary3">
-                  {currentContent.features}
+                  {content.featuresHeading}
                 </h3>
                 <ul className="space-y-2 pt-1 lg:pt-3 text-primarytext3 text-[13px] lg:text-[14px] font-thin">
-                  {currentContent.featureLinks.map((link, index) => (
+                  {nav.features.map((link, index) => (
                     <li key={index}>
-                      <a
-                        href={
-                          link === "Photos" || link === "ඡායාරූප"
-                            ? "https://klnaclk-my.sharepoint.com/:f:/g/personal/yashodh-ec20066_stu_kln_ac_lk/EnJoMtny3zNEhKQP5H5ds5EBjE5DJT-hi-mH_0MBSQxT8w?e=mHz7bl"
-                            : link === "Timetable"
-                            ? undefined
-                            : `#${link.toLowerCase().replace(/\s+/g, "-")}`
-                        }
-                        onClick={
-                          link === "Timetable"
-                            ? () => scrollToSection(locationsRef)
-                            : link === "Resources"
-                            ? () => scrollToSection(locationsRef)
-                            : () => scrollToSection(locationsRef)
-                        }
-                        target={
-                          link === "Photos" || link === "ඡායාරූප"
-                            ? "_blank"
-                            : undefined
-                        }
-                        rel={
-                          link === "Photos" || link === "ඡායාරූප"
-                            ? "noopener noreferrer"
-                            : undefined
-                        }
-                        className="relative hover:text-primary3 group"
+                      <SiteLink
+                        url={link.url}
+                        newTab={link.newTab}
+                        className="relative hover:text-primary3 group cursor-pointer"
                       >
-                        {link}
+                        {link.label}
                         <span className="absolute left-0 bottom-0 w-0 h-0.5 bg-primary3 transition-all duration-300 group-hover:w-full"></span>
-                      </a>
+                      </SiteLink>
                     </li>
                   ))}
                 </ul>
@@ -237,12 +150,13 @@ const Footer = ({ homeRef, locationsRef, galleryRef, contactRef }) => {
             {/* Newsletter Section */}
             <div className="order-first md:w-full md:mt-10 lg:mt-0 text-center md:text-left md:order-none lg:w-2/6 mb-5 z-40">
               <div className="w-full px-7 sm:px-0 text-primarytext3 mb-4 font-thin">
-                {currentContent.newsletter}
+                {content.newsletter}
               </div>
               <div className="flex flex-col items-center space-y-4 sm:flex-row sm:space-y-0 sm:space-x-4 px-10 lg:px-0 lg:pr-5">
                 <input
                   type="email"
-                  placeholder={currentContent.enterEmail}
+                  placeholder={content.newsletterPlaceholder}
+                  aria-label={content.newsletterPlaceholder}
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   className="flex-1 w-[92vw] lg:w-full px-4 lg:px-2 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primaryHover1"
@@ -252,7 +166,7 @@ const Footer = ({ homeRef, locationsRef, galleryRef, contactRef }) => {
                     className="text-primarytextwhite bg-gradient-to-r from-primary1 to-primary2  hover:scale-[1.02] rounded-[6px] h-[40px] w-[92vw] md:w-[170px] lg:w-auto lg:px-2 hover:text-white font-normal transition-all duration-200"
                     onClick={handleNewsletterSubmit}
                   >
-                    {currentContent.submit}
+                    {content.newsletterButton}
                   </button>
                 </div>
               </div>
@@ -265,23 +179,17 @@ const Footer = ({ homeRef, locationsRef, galleryRef, contactRef }) => {
           <div className="flex flex-col items-center justify-between space-y-4 text-primarytext3 md:space-y-0 md:flex-row">
             {/* Logo */}
             <div className="flex items-center space-x-2">
-              <img src={Logo} alt="Logo" className="w-48 h-auto" />
-              {/* <span className="text-3xl font-medium text-primary3">
-                BIOZONE
-              </span> */}
+              <Picture image={settings.footerLogo} alt={settings.siteName} className="w-48 h-auto" />
             </div>
             {/* Copyright */}
             <p className=" text-[13px] lg:text-sm text-center md:text-left text-[#008661] sm:text-base">
-              <span className={`${language === "si" ? "font-popins" : ""}`}>
-                © 2025 BioZone by Charitha Munasinghe. Developed by{" "}
-                <a
-                  href="https://webmindsdesigns.com/"
-                  rel="noopener noreferrer"
-                >
-                  Webminds
+              {settings.copyright}{" "}
+              {settings.creditName && (
+                <a href={settings.creditUrl || undefined} rel="noopener noreferrer">
+                  {settings.creditName}
                 </a>
-                . All rights reserved.
-              </span>
+              )}
+              {settings.copyrightEnd}
             </p>
           </div>
         </footer>

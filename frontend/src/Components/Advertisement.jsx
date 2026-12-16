@@ -1,66 +1,17 @@
-import React, { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 import { VscChevronLeft, VscChevronRight } from "react-icons/vsc";
-import axios from "axios";
 import { motion } from "framer-motion";
-import content from "../content/advertisementContent";
+import { useCms } from "../cms";
 
-const Advertisement = () => {
-  const [language, setLanguage] = useState("en");
-
-  useEffect(() => {
-    const savedLanguage = localStorage.getItem("language");
-    if (savedLanguage) {
-      setLanguage(savedLanguage);
-    }
-  }, []);
-
-  const currentContent = content[language];
-
-  const [advertisements, setAdvertisements] = useState([]);
+const Advertisement = ({ content }) => {
+  const advertisements = useCms().posts.highlight;
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isAnimating, setIsAnimating] = useState(false);
-  const [loading, setLoading] = useState(true);
   const [isScalingDown, setIsScalingDown] = useState(false);
   const [direction, setDirection] = useState(1); // control mobile view image sliding direction
 
   const autoSlideInterval = useRef(null);
 
-  useEffect(() => {
-    const savedLanguage = localStorage.getItem("language");
-    if (savedLanguage) {
-      setLanguage(savedLanguage);
-    }
-  }, []);
-
-  useEffect(() => {
-    let isMounted = true; // Track component mount status to prevent state updates on unmounted components
-
-    const fetchAdvertisements = async () => {
-      try {
-        const { data } = await axios.get(
-          `${import.meta.env.VITE_API_BASE_URL}/api/admin/`
-        );
-        if (
-          data.message === "Advertisements fetched successfully" &&
-          isMounted
-        ) {
-          setAdvertisements(data.data);
-        } else {
-          console.error("Failed to fetch advertisements.");
-        }
-      } catch (error) {
-        console.error("Error fetching advertisements:", error);
-      } finally {
-        if (isMounted) setLoading(false); // Ensure setLoading is only called when component is mounted
-      }
-    };
-
-    fetchAdvertisements();
-
-    return () => {
-      isMounted = false; // Cleanup to prevent memory leaks
-    };
-  }, []);
 
   useEffect(() => {
     if (advertisements.length > 0) {
@@ -128,15 +79,16 @@ const Advertisement = () => {
     }
   }, [currentIndex, advertisements]);
 
-  if (loading) {
-    return <div>Loading advertisements...</div>;
-  }
+  if (advertisements.length === 0) return null;
 
-  if (advertisements.length === 0) {
-    return <div></div>;
-  }
-
-  const images = advertisements.map((ad) => ad.imageUrl);
+  const images = advertisements.map((ad) => ad.image?.url);
+  const current = advertisements[currentIndex];
+  const caption = current.showText && (
+    <div className="text-center px-8 max-w-2xl">
+      <h3 className="font-reddit text-lg xl:text-xl text-primarytext">{current.title}</h3>
+      {current.body && <p className="text-gray-600 whitespace-pre-line text-sm xl:text-base">{current.body}</p>}
+    </div>
+  );
 
   // Calculate visible images
   const visibleImages = [
@@ -156,13 +108,13 @@ const Advertisement = () => {
         viewport={{ once: false, amount: 0.5 }}
       >
         <p className="text-green-600 font-reddit uppercase text-sm font-semibold mb-3">
-          {currentContent.highlights}
+          {content.highlights}
         </p>
         <h2 className="font-reddit text-2xl xl:text-3xl px-20 lg:px-0 2xl:text-4xl text-primarytext mb-2 font-medium">
-          {currentContent.title}
+          {content.title}
         </h2>
         <p className="font-poppins text-gray-600 mb-3 lg:mb-10  text-[16px] px-8 lg:px-0 mt-3 xl:text-lg 2xl:text-lg font-thin">
-          {currentContent.description}
+          {content.description}
         </p>
       </motion.div>
 
@@ -190,7 +142,7 @@ const Advertisement = () => {
               <motion.img
                 key={`${image}-${currentIndex}-${index}`}
                 src={image}
-                alt={`Slide ${index}`}
+                alt={index === 1 ? current.title : ""}
                 className={`object-cover h-full w-full border-[1.5px] overflow-hidden rounded-[15px] border-gray-200 mx-2 ${index === 1 ? `mx-2` : `mx-0`
                   }`}
                 initial={{ scale: 0.8, opacity: 0.5 }}
@@ -240,7 +192,7 @@ const Advertisement = () => {
             <div className="w-[300px] h-[300px] rounded-lg overflow-hidden">
               <img
                 src={images[currentIndex]}
-                alt={`Slide ${currentIndex}`}
+                alt={current.title}
                 className="object-cover h-full w-full"
                 loading="lazy"
               />
@@ -260,6 +212,7 @@ const Advertisement = () => {
           </button>
         </div>
       </motion.div>
+      {caption}
     </div>
   );
 };

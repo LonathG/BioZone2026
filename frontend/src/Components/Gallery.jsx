@@ -1,749 +1,204 @@
-import React, { useEffect, useRef, useState } from "react";
-import { useSpring, animated } from "react-spring"; // Import react-spring for animation
-import { motion } from "framer-motion";
-import Img1 from "../Assest/Web_Images/066.jpg";
-import Img2 from "../Assest/Web_Images/12.jpg";
-import Img3 from "../Assest/Web_Images/16.jpg";
-import Img4 from "../Assest/Web_Images/20.jpg";
-import Img5 from "../Assest/Web_Images/15.jpg";
-import Img6 from "../Assest/Web_Images/31.jpg";
-import Img7 from "../Assest/Web_Images/33.jpg";
-import Img8 from "../Assest/Web_Images/37.jpg";
-import Img9 from "../Assest/Web_Images/9.jpg";
-import content from "../content/galleryContent";
-import { SecondaryButton } from "./Elements/Buttons";
-import { FaPlus } from "react-icons/fa";
+import { useEffect, useRef, useState } from "react";
+import { animate, motion, useInView } from "framer-motion";
 import { useNavigate } from "react-router-dom";
+import { FaPlus } from "react-icons/fa";
+import { useCms } from "../cms";
+import Picture from "./Elements/Picture";
 
-const Gallery = () => {
+const green = "text-white shadow ring-1 ring-inset bg-gradient-to-r from-primary1 to-primary2";
+const photo = "bg-gray-100 shadow ring-1 ring-inset ring-gray-200";
+
+// Counts up from zero the first time it is seen.
+const Counter = ({ to, suffix = "+" }) => {
+  const ref = useRef(null);
+  const inView = useInView(ref, { once: true });
+  const [value, setValue] = useState(0);
+
+  useEffect(() => {
+    if (!inView) return undefined;
+    const controls = animate(0, to, { duration: 1, ease: "linear", onUpdate: (v) => setValue(Math.round(v)) });
+    return () => controls.stop();
+  }, [inView, to]);
+
+  return <span ref={ref}>{value}{suffix}</span>;
+};
+
+const Reveal = ({ delay = 0.5, ...props }) => (
+  <motion.div
+    initial={{ opacity: 0, y: 50 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    transition={{ duration: 0.5, delay }}
+    viewport={{ once: true, amount: 0.1 }}
+    {...props}
+  />
+);
+
+// A photo moved up inside its tile. It always reaches the bottom edge.
+const Shifted = ({ image, up }) => (
+  <Picture
+    image={image}
+    className="absolute object-cover w-full h-auto"
+    style={{ top: -up, minHeight: `calc(100% + ${up}px)` }}
+  />
+);
+
+const NumberAndText = ({ number, text }) => (
+  <>
+    <p className="text-4xl text-center "><Counter to={number} /></p>
+    <p className="px-12 text-4xl">|</p>
+    <p className="text-lg text-center">{text}</p>
+  </>
+);
+
+const Gallery = ({ content }) => {
+  const { language } = useCms();
   const navigate = useNavigate();
-
-  const handleClick = () => {
-    navigate("/gallery"); // Navigate to the Gallery_Expanded page
-  };
-
-  const [counter1, setCounter1] = useState(0);
-  const [counter2, setCounter2] = useState(0);
-  const [counter3, setCounter3] = useState(0);
-  const [counter4, setCounter4] = useState(0);
   const [hoveredIndex, setHoveredIndex] = useState(null);
+  const si = language === "si";
+  const [img1, img2, img3, img4, img5, img6, img7, img8, img9] = content.photos.map((p) => p.image);
 
-  const target1 = 10;
-  const target2 = 800;
-  const target3 = 134;
-  const target4 = 321;
-
-  const gridRef1 = useRef(null);
-  const gridRef2 = useRef(null);
-  const gridRef3 = useRef(null);
-  const gridRef4 = useRef(null);
-
-  const observerOptions = {
-    root: null,
-    rootMargin: "0px 0px 0px 0px",
-    threshold: 0.25,
-  };
-
-  useEffect(() => {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (window.innerWidth >= 1024) {
-          if (entry.isIntersecting) {
-            if (entry.target === gridRef1.current) {
-              setCounter1(target1);
-              setCounter2(target2);
-              setCounter3(target3);
-              setCounter4(target4);
-            }
-          }
-        } else {
-          if (entry.isIntersecting) {
-            if (entry.target === gridRef1.current) {
-              setCounter1(target1);
-            } else if (entry.target === gridRef2.current) {
-              setCounter2(target2);
-              setCounter1(target1);
-            } else if (entry.target === gridRef3.current) {
-              setCounter3(target3);
-            } else if (entry.target === gridRef4.current) {
-              setCounter4(target4);
-            }
-          }
-        }
-      });
-    }, observerOptions);
-
-    if (gridRef1.current) observer.observe(gridRef1.current);
-    if (gridRef2.current) observer.observe(gridRef2.current);
-    if (gridRef3.current) observer.observe(gridRef3.current);
-    if (gridRef4.current) observer.observe(gridRef4.current);
-
-    return () => {
-      if (gridRef1.current) observer.unobserve(gridRef1.current);
-      if (gridRef2.current) observer.unobserve(gridRef2.current);
-      if (gridRef3.current) observer.unobserve(gridRef3.current);
-      if (gridRef4.current) observer.unobserve(gridRef4.current);
-    };
-  }, []);
-
-  const animatedCounter1 = useSpring({
-    number: counter1,
-    from: { number: 0 },
-    config: { duration: 1000 },
-  });
-  const animatedCounter2 = useSpring({
-    number: counter2,
-    from: { number: 0 },
-    config: { duration: 1000 },
-  });
-  const animatedCounter3 = useSpring({
-    number: counter3,
-    from: { number: 0 },
-    config: { duration: 1000 },
-  });
-  const animatedCounter4 = useSpring({
-    number: counter4,
-    from: { number: 0 },
-    config: { duration: 1000 },
+  // Desktop tile: the others blur while one is pointed at.
+  const tile = (index, delay, className) => ({
+    delay,
+    className: `relative lg:h-[35vh] rounded-xl overflow-hidden ${className} ${
+      hoveredIndex !== null && hoveredIndex !== index ? "blur-sm" : ""
+    }`,
+    onMouseEnter: () => setHoveredIndex(index),
+    onMouseLeave: () => setHoveredIndex(null),
   });
 
-  const [language, setLanguage] = useState("en");
-
-  useEffect(() => {
-    const savedLanguage = localStorage.getItem("language");
-    if (savedLanguage) {
-      setLanguage(savedLanguage);
-    }
-  }, []);
-
-  const currentContent = content[language];
+  const journey = si ? (
+    <>
+      <span className="flex items-center justify-center">
+        වසර {content.journeyNumber} <FaPlus className="text-sm w-fit" />
+      </span>
+      {content.completedJourney}
+    </>
+  ) : (
+    content.completedJourney
+  );
+  const years = !si && <Counter to={content.journeyNumber} suffix="Y+" />;
 
   return (
-    <section
-      className={`relative overflow-hidden  py-5 lg:py-0 h-full lg:h-full ${
-        language === "si" ? "font-indumathi" : ""
-      }`}
-    >
-      <div
-        ref={gridRef1}
-        className="relative flex flex-col justify-center w-full px-0 lg:px-32 h-full py-0 lg:py-12 mx-auto gap-8"
-      >
+    <section className="relative overflow-hidden  py-5 lg:py-0 h-full lg:h-full">
+      <div className="relative flex flex-col justify-center w-full px-0 lg:px-32 h-full py-0 lg:py-12 mx-auto gap-8">
         <div className="py-2 flex flex-col  text-center justify-center items-center">
-          <h3 className=" text-green-600 font-reddit uppercase text-sm font-semibold mb-3">
-            <span className={`${language === "si" ? "font-amantha" : ""}`}>
-              {currentContent.gallery}
-            </span>
-          </h3>
+          <h3 className=" text-green-600 font-reddit uppercase text-sm font-semibold mb-3">{content.gallery}</h3>
           <h1 className="font-reddit text-[28px] xl:text-[40px] 2xl:text-[48px] text-primarytext mb-2 font-medium w-auto lg:text-nowrap">
-            {currentContent.chatToTeam}
+            {content.title}
           </h1>
           <p className="text-gray-500 mb-5 font-sans text-[14px] px-8 lg:px-0 xl:text-[18px] 2xl:text-[18px]">
-            {currentContent.witness}
+            {content.description}
           </p>
         </div>
         <div className="pt-0 lg:pt-6 py-2 px-5 overflow-hidden mx-auto mt-0 text-gray-500  border-neutral-200 text-balance">
           {/* Desktop Gallery */}
           <div className="hidden lg:grid grid-cols-1   gap-4 md:grid-cols-4 lg:grid-cols-7  grid-flow-row">
-            {/* 1 */}
-            <motion.div
-              ref={gridRef1}
-              className={`relative lg:h-[35vh]  bg-gray-100 shadow ring-1 ring-inset ring-gray-200 rounded-xl overflow-hidden col-span-3 ${
-                hoveredIndex !== null && hoveredIndex !== 0 ? "blur-sm" : ""
-              }`}
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.1 }}
-              viewport={{ once: true, amount: 0.1 }}
-              onMouseEnter={() => setHoveredIndex(0)}
-              onMouseLeave={() => setHoveredIndex(null)}
-            >
-              <img
-                src={Img1}
-                alt="Grid 1"
-                className="absolute object-cover w-full h-auto -top-5 
-                "
-              />
-            </motion.div>
-
-            {/* 2 */}
-            <motion.div
-              className={`lg:h-[35vh] flex items-center justify-center p-6 text-white shadow ring-1 ring-inset rounded-xl bg-gradient-to-r from-primary1 to-primary2 cols-span-1 ${
-                hoveredIndex !== null && hoveredIndex !== 1 ? "blur-sm" : ""
-              }`}
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.2 }}
-              viewport={{ once: true, amount: 0.1 }}
-              onMouseEnter={() => setHoveredIndex(1)}
-              onMouseLeave={() => setHoveredIndex(null)}
-            >
+            <Reveal {...tile(0, 0.1, `${photo} col-span-3`)}><Shifted image={img1} up={20} /></Reveal>
+            <Reveal {...tile(1, 0.2, `${green} flex items-center justify-center p-6`)}>
               <p className="text-2xl text-center">
-                {language === "si" ? (
-                  <div className="flex items-center justify-center">
-                    වසර 10 <FaPlus className="text-sm w-fit" />
-                  </div>
-                ) : (
-                  ""
-                )}
-                {currentContent.completedJourney}
+                {journey}
                 <br />
                 <br />
-                {language != "si" ? (
-                  <animated.span
-                    className={`${language === "si" ? "font-poppins" : ""}`}
-                  >
-                    {animatedCounter1.number.to((n) => `${n.toFixed(0)}Y+`)}
-                  </animated.span>
-                ) : (
-                  <></>
-                )}
+                {years}
               </p>
-            </motion.div>
+            </Reveal>
+            <Reveal {...tile(2, 0.3, `${photo} col-span-3`)}>
+              <Picture image={img2} className="object-cover w-full h-full" />
+            </Reveal>
 
-            {/* 3 */}
-            <motion.div
-              ref={gridRef2}
-              className={`lg:h-[35vh] bg-gray-100 shadow ring-1 ring-inset ring-gray-200 rounded-xl overflow-hidden col-span-3 ${
-                hoveredIndex !== null && hoveredIndex !== 2 ? "blur-sm" : ""
-              }`}
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.3 }}
-              viewport={{ once: true, amount: 0.1 }}
-              onMouseEnter={() => setHoveredIndex(2)}
-              onMouseLeave={() => setHoveredIndex(null)}
-            >
-              <img
-                src={Img2}
-                alt="Grid 1"
-                className="object-cover w-full h-full"
-              />
-            </motion.div>
-
-            {/* 4 */}
-            <motion.div
-              className={`relative lg:h-[35vh] bg-gray-100 shadow ring-1 ring-inset ring-gray-200 rounded-xl overflow-hidden col-span-4 ${
-                hoveredIndex !== null && hoveredIndex !== 3 ? "blur-sm" : ""
-              }`}
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.4 }}
-              viewport={{ once: true, amount: 0.1 }}
-              onMouseEnter={() => setHoveredIndex(3)}
-              onMouseLeave={() => setHoveredIndex(null)}
-            >
-              <img
-                src={Img4}
-                alt="Grid 1"
-                className="absolute object-cover w-full h-auto -top-20"
-              />
-            </motion.div>
-
-            {/* 5 */}
-            <motion.div
-              className={`lg:h-[35vh] flex flex-col gap-4 bg-gray-100 shadow ring-1 ring-inset ring-gray-200 rounded-xl overflow-hidden col-span-3 ${
-                hoveredIndex !== null && hoveredIndex !== 4 ? "blur-sm" : ""
-              }`}
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.5 }}
-              viewport={{ once: true, amount: 0.1 }}
-              onMouseEnter={() => setHoveredIndex(4)}
-              onMouseLeave={() => setHoveredIndex(null)}
-            >
-              <img
-                src={Img9}
-                alt="Grid 1"
-                className="object-cover w-full h-[50%] rounded-xl"
-              />
-              <div className="flex items-center justify-center p-6 h-[50%] text-white shadow ring-1 ring-inset md:col-span-5 md:row-span-1 rounded-xl bg-gradient-to-r from-primary1 to-primary2">
-                <p className="text-4xl text-center ">
-                  <animated.span
-                    className={`${language === "si" ? "font-poppins" : ""}`}
-                  >
-                    {animatedCounter2.number.to((n) => `${n.toFixed(0)}+`)}
-                  </animated.span>
-                </p>
-                <p className="px-12 text-4xl">
-                  <span
-                    className={`${language === "si" ? "font-poppins" : ""}`}
-                  >
-                    |
-                  </span>
-                </p>
-                <p className="text-lg text-center">
-                  {currentContent.positiveFeedback}
-                </p>
+            <Reveal {...tile(3, 0.4, `${photo} col-span-4`)}><Shifted image={img4} up={80} /></Reveal>
+            <Reveal {...tile(4, 0.5, `${photo} col-span-3 flex flex-col gap-4`)}>
+              <Picture image={img9} className="object-cover w-full h-[50%] rounded-xl" />
+              <div className={`flex items-center justify-center p-6 h-[50%] rounded-xl ${green}`}>
+                <NumberAndText number={content.feedbackNumber} text={content.positiveFeedback} />
               </div>
-            </motion.div>
+            </Reveal>
 
-            {/* 6 */}
-            <motion.div
-              className={`lg:h-[35vh] flex flex-col items-center justify-center p-6 text-white shadow ring-1 ring-inset col-span-3 md:row-span-1 rounded-xl bg-gradient-to-r from-primary1 to-primary2 ${
-                hoveredIndex !== null && hoveredIndex !== 5 ? "blur-sm" : ""
-              }`}
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.5 }}
-              viewport={{ once: true, amount: 0.1 }}
-              onMouseEnter={() => setHoveredIndex(5)}
-              onMouseLeave={() => setHoveredIndex(null)}
-            >
-              <p
-                className={`mb-12 font-semibold text-center ${
-                  language === "si" ? "text-2xl" : "text-4xl"
-                }`}
-              >
-                {currentContent.inspiringMoments}
-              </p>
-              {language != "si" ? (
-                <p className="text-xl text-center">
-                  {currentContent.witness}
-                  <br />
-                  {currentContent.activities}
-                </p>
-              ) : (
-                <> </>
-              )}
-            </motion.div>
+            <Reveal {...tile(5, 0.5, `${green} col-span-3 flex flex-col items-center justify-center p-6`)}>
+              <p className={`font-semibold text-center ${si ? "text-2xl" : "mb-12 text-4xl"}`}>{content.inspiringMoments}</p>
+              {!si && <p className="text-xl text-center">{content.description}</p>}
+            </Reveal>
+            <Reveal {...tile(6, 0.5, `${photo} col-span-4`)}>
+              <Picture image={img5} className="object-cover w-full h-full" />
+            </Reveal>
 
-            {/* 8 */}
-            <motion.div
-              className={` relative lg:h-[35vh] bg-gray-100 shadow ring-1 ring-inset overflow-hidden ring-gray-200 rounded-xl col-span-4 ${
-                hoveredIndex !== null && hoveredIndex !== 6 ? "blur-sm" : ""
-              }`}
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.5 }}
-              viewport={{ once: true, amount: 0.1 }}
-              onMouseEnter={() => setHoveredIndex(6)}
-              onMouseLeave={() => setHoveredIndex(null)}
-            >
-              <img
-                src={Img5}
-                alt="Grid 1"
-                className=" object-cover w-full h-full rounded-xl "
-              />
-            </motion.div>
-
-            {/* 9 */}
-            <motion.div
-              className={`lg:h-[35vh] bg-gray-100 shadow ring-1 ring-inset ring-gray-200 rounded-xl col-span-3 ${
-                hoveredIndex !== null && hoveredIndex !== 7 ? "blur-sm" : ""
-              }`}
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.5 }}
-              viewport={{ once: true, amount: 0.1 }}
-              onMouseEnter={() => setHoveredIndex(7)}
-              onMouseLeave={() => setHoveredIndex(null)}
-            >
-              <img
-                src={Img6}
-                alt="Grid 1"
-                className="object-cover w-full h-full rounded-xl"
-              />
-            </motion.div>
-
-            {/* 10 */}
-            <motion.div
-              className={`lg:h-[35vh] bg-gray-100 shadow ring-1 ring-inset ring-gray-200 rounded-xl col-span-3 ${
-                hoveredIndex !== null && hoveredIndex !== 8 ? "blur-sm" : ""
-              }`}
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.5 }}
-              viewport={{ once: true, amount: 0.1 }}
-              onMouseEnter={() => setHoveredIndex(8)}
-              onMouseLeave={() => setHoveredIndex(null)}
-            >
-              <img
-                src={Img7}
-                alt="Grid 1"
-                className="object-cover w-full h-full rounded-xl"
-              />
-            </motion.div>
-
-            {/* 11  */}
-            <motion.div
-              ref={gridRef3}
-              className={`lg:h-[35vh] flex items-center justify-center p-6 text-white shadow ring-1 ring-inset col-span-1 rounded-xl bg-gradient-to-r from-primary1 to-primary2 ${
-                hoveredIndex !== null && hoveredIndex !== 9 ? "blur-sm" : ""
-              }`}
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.5 }}
-              viewport={{ once: true, amount: 0.1 }}
-              onMouseEnter={() => setHoveredIndex(9)}
-              onMouseLeave={() => setHoveredIndex(null)}
-            >
+            <Reveal {...tile(7, 0.5, `${photo} col-span-3`)}>
+              <Picture image={img6} className="object-cover w-full h-full" />
+            </Reveal>
+            <Reveal {...tile(8, 0.5, `${photo} col-span-3`)}>
+              <Picture image={img7} className="object-cover w-full h-full" />
+            </Reveal>
+            <Reveal {...tile(9, 0.5, `${green} flex items-center justify-center p-6`)}>
               <p className="text-2xl text-center">
-                {language === "si" ? (
-                  ""
-                ) : (
-                  <>
-                    {currentContent.galleryView}
-                    <br />
-                    <animated.span
-                      className={`${language === "si" ? "font-poppins" : ""}`}
-                    >
-                      {animatedCounter3.number.to((n) => `${n.toFixed(0)}+`)}
-                    </animated.span>
-                  </>
-                )}
+                {content.galleryView}
+                <br />
+                <Counter to={content.viewsNumber} />
               </p>
-            </motion.div>
+            </Reveal>
 
-            {/* 11 */}
-            <motion.div
-              className={`relative  lg:h-[35vh] flex flex-col gap-4 bg-gray-100 shadow ring-1 ring-inset ring-gray-200 rounded-xl overflow-hidden col-span-3 ${
-                hoveredIndex !== null && hoveredIndex !== 10 ? "blur-sm" : ""
-              }`}
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.5 }}
-              viewport={{ once: true, amount: 0.1 }}
-              onMouseEnter={() => setHoveredIndex(10)}
-              onMouseLeave={() => setHoveredIndex(null)}
-            >
-              <div className="relative flex w-full h-[50%] rounded-xl overflow-hidden">
-                {" "}
-                <img
-                  src={Img3}
-                  alt="Grid 1"
-                  className="absolute object-cover w-full h-auto -top-16 "
-                />
+            <Reveal {...tile(10, 0.5, `${photo} col-span-3 flex flex-col gap-4`)}>
+              <div className="relative flex w-full h-[50%] rounded-xl overflow-hidden"><Shifted image={img3} up={64} /></div>
+              <div className={`flex items-center justify-center p-6 h-[50%] rounded-xl ${green}`}>
+                <NumberAndText number={content.usersNumber} text={content.registeredUsers} />
               </div>
-
-              <div className="flex items-center justify-center p-6 h-[50%] text-white shadow ring-1 ring-inset md:col-span-5 md:row-span-1 rounded-xl bg-gradient-to-r from-primary1 to-primary2">
-                <p className="text-4xl text-center ">
-                  <animated.span
-                    className={`${language === "si" ? "font-poppins" : ""}`}
-                  >
-                    {animatedCounter4.number.to((n) => `${n.toFixed(0)}+`)}
-                  </animated.span>
-                </p>
-                <p className="px-12 text-4xl">
-                  <span
-                    className={`${language === "si" ? "font-poppins" : ""}`}
-                  >
-                    |
-                  </span>
-                </p>
-                <p className="text-lg text-center">
-                  {currentContent.resgisteduser}
-                </p>
-              </div>
-            </motion.div>
-
-            {/* 12 */}
-            <motion.div
-              className={`lg:h-[35vh] relative overflow-hidden bg-gray-100 shadow ring-1 ring-inset ring-gray-200 rounded-xl col-span-4 ${
-                hoveredIndex !== null && hoveredIndex !== 11 ? "blur-sm" : ""
-              }`}
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 1.2 }}
-              viewport={{ once: true, amount: 0.1 }}
-              onMouseEnter={() => setHoveredIndex(11)}
-              onMouseLeave={() => setHoveredIndex(null)}
-            >
-              <img
-                src={Img8}
-                alt="Grid 1"
-                className="object-cover w-full h-auto rounded-xl absolute -top-5"
-              />
-            </motion.div>
+            </Reveal>
+            <Reveal {...tile(11, 0.5, `${photo} col-span-4`)}><Shifted image={img8} up={20} /></Reveal>
           </div>
 
           {/* Mobile Gallery */}
           <div className="flex lg:hidden gap-4 flex-col">
-            {/* 1 */}
-            <motion.div
-              ref={gridRef1}
-              className="relative h-[35vh] bg-gray-100 shadow ring-1 ring-inset ring-gray-200 rounded-[8px] overflow-hidden"
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.1 }}
-              viewport={{ once: true, amount: 0.1 }}
-            >
-              <img
-                src={Img1}
-                alt="Grid 1"
-                className="absolute object-cover  w-full h-full"
-              />
-            </motion.div>
-
-            {/* Positive Feedback */}
-            <motion.div
-              className="flex items-center justify-center p-6 h-[15vh] text-white shadow ring-1 ring-inset md:col-span-5 md:row-span-1 rounded-[8px] bg-gradient-to-r from-primary1 to-primary2"
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.5 }}
-              viewport={{ once: true, amount: 0.1 }}
-            >
-              <p className="text-4xl text-center ">
-                <animated.span
-                  className={`${language === "si" ? "font-poppins" : ""}`}
-                >
-                  {animatedCounter2.number.to((n) => `${n.toFixed(0)}+`)}
-                </animated.span>
-              </p>
-              <p className="px-12 text-4xl">
-                <span className={`${language === "si" ? "font-poppins" : ""}`}>
-                  |
-                </span>
-              </p>
-              <p className="text-[18px] text-center">
-                {currentContent.positiveFeedback}
-              </p>
-            </motion.div>
-
-            {/* 3 */}
-            <motion.div
-              ref={gridRef2}
-              className="h-[35vh] bg-gray-100 shadow ring-1 ring-inset ring-gray-200 rounded-[8px] overflow-hidden "
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.3 }}
-              viewport={{ once: true, amount: 0.1 }}
-            >
-              <img
-                src={Img2}
-                alt="Grid 1"
-                className="object-cover w-full h-full "
-              />
-            </motion.div>
-
-            {/* 4 */}
-            <motion.div
-              className="h-[35vh] bg-gray-100 shadow ring-1 ring-inset ring-gray-200 rounded-[8px] overflow-hidden "
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.4 }}
-              viewport={{ once: true, amount: 0.1 }}
-            >
-              <img
-                src={Img4}
-                alt="Grid 1"
-                className="object-cover w-full h-full"
-              />
-            </motion.div>
-
-            {/* 2 */}
-            <motion.div
-              className="h-[15vh] flex items-center justify-center p-6 text-white shadow ring-1 ring-inset  rounded-[8px] bg-gradient-to-r from-primary1 to-primary2 "
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.2 }}
-              viewport={{ once: true, amount: 0.1 }}
-            >
+            <MobilePhoto image={img1} />
+            <Reveal className={`flex items-center justify-center p-6 h-[15vh] rounded-[8px] ${green}`}>
+              <NumberAndText number={content.feedbackNumber} text={content.positiveFeedback} />
+            </Reveal>
+            <MobilePhoto image={img2} />
+            <MobilePhoto image={img4} />
+            <Reveal delay={0.2} className={`min-h-[15vh] flex items-center justify-center p-6 rounded-[8px] ${green}`}>
               <p className="text-2xl text-center">
-                {language === "si" ? (
-                  <div className="flex items-center justify-center">
-                    වසර 10 <FaPlus className="text-sm w-fit" />
-                  </div>
-                ) : (
-                  ""
-                )}
-                {currentContent.completedJourney}
+                {journey}
                 <br />
-                {language != "si" ? (
-                  <animated.span
-                    className={`${language === "si" ? "font-poppins" : ""}`}
-                  >
-                    {animatedCounter1.number.to((n) => `${n.toFixed(0)}Y+`)}
-                  </animated.span>
-                ) : (
-                  <></>
-                )}
+                {years}
               </p>
-            </motion.div>
-
-            {/* 8 */}
-            <motion.div
-              className="h-[35vh] bg-gray-100 shadow ring-1 ring-inset ring-gray-200 rounded-[8px] "
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.8 }}
-              viewport={{ once: true, amount: 0.1 }}
-            >
-              <img
-                src={Img5}
-                alt="Grid 1"
-                className="object-cover w-full h-full rounded-xl"
-              />
-            </motion.div>
-
-            {/* 9 */}
-            <motion.div
-              className="h-[35vh] bg-gray-100 shadow ring-1 ring-inset ring-gray-200 rounded-[8px] "
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.9 }}
-              viewport={{ once: true, amount: 0.1 }}
-            >
-              <img
-                src={Img3}
-                alt="Grid 1"
-                className="object-cover w-full h-full rounded-xl"
-              />
-            </motion.div>
-
-            {/* 6 */}
-            <motion.div
-              className="h-[35vh] flex flex-col items-center justify-center p-6 text-white shadow ring-1 ring-inset col-span-3 md:row-span-1 rounded-xl bg-gradient-to-r from-primary1 to-primary2"
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.7 }}
-              viewport={{ once: true, amount: 0.1 }}
-            >
-              <p
-                className={`mb-5 text-[22px] font-semibold text-center ${
-                  language === "si" ? "text-2xl" : "text-4xl"
-                }`}
-              >
-                {currentContent.inspiringMoments}
-              </p>
-              {language != "si" ? (
-                <p className="text-xl text-center">
-                  {currentContent.witness}
-                  <br />
-                  {currentContent.activities}
-                </p>
-              ) : (
-                <> </>
-              )}
-            </motion.div>
-
-            {/* 8 */}
-            <motion.div
-              className="h-[35vh] bg-gray-100 shadow ring-1 ring-inset ring-gray-200 rounded-[8px] "
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.8 }}
-              viewport={{ once: true, amount: 0.1 }}
-            >
-              <img
-                src={Img9}
-                alt="Grid 1"
-                className="object-cover w-full h-full rounded-xl"
-              />
-            </motion.div>
-
-            {/* 9 */}
-            <motion.div
-              className="h-[35vh] bg-gray-100 shadow ring-1 ring-inset ring-gray-200 rounded-[8px] "
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.9 }}
-              viewport={{ once: true, amount: 0.1 }}
-            >
-              <img
-                src={Img6}
-                alt="Grid 1"
-                className="object-cover w-full h-full rounded-xl"
-              />
-            </motion.div>
-
-            {/* 11  */}
-            <motion.div
-              ref={gridRef3}
-              className="h-[15vh] flex items-center justify-center p-6 text-white shadow ring-1 ring-inset  rounded-[8px] bg-gradient-to-r from-primary1 to-primary2"
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 1.1 }}
-              viewport={{ once: true, amount: 0.1 }}
-            >
+            </Reveal>
+            <MobilePhoto image={img5} />
+            <MobilePhoto image={img3} />
+            <Reveal className={`min-h-[35vh] flex flex-col items-center justify-center p-6 rounded-xl ${green}`}>
+              <p className="mb-5 text-[22px] font-semibold text-center">{content.inspiringMoments}</p>
+              {!si && <p className="text-xl text-center">{content.description}</p>}
+            </Reveal>
+            <MobilePhoto image={img9} />
+            <MobilePhoto image={img6} />
+            <Reveal className={`min-h-[15vh] flex items-center justify-center p-6 rounded-[8px] ${green}`}>
               <p className="flex flex-col gap-5 text-2xl text-center">
-                {currentContent.galleryView}
-                <br />
-
-                <animated.span
-                  className={`${language === "si" ? "font-poppins" : ""}`}
-                >
-                  {animatedCounter3.number.to((n) => `${n.toFixed(0)}+`)}
-                </animated.span>
+                {content.galleryView}
+                <Counter to={content.viewsNumber} />
               </p>
-            </motion.div>
-
-            {/* 10 */}
-            <motion.div
-              className="h-[35vh] bg-gray-100 shadow ring-1 ring-inset ring-gray-200 rounded-[8px] "
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 1.0 }}
-              viewport={{ once: true, amount: 0.1 }}
-            >
-              <img
-                src={Img7}
-                alt="Grid 1"
-                className="object-cover w-full h-full rounded-xl"
-              />
-            </motion.div>
-
-            {/* 11 */}
-            <motion.div
-              className="flex items-center justify-center p-6 h-[50%] text-white shadow ring-1 ring-inset md:col-span-5 md:row-span-1 rounded-[8px] bg-gradient-to-r from-primary1 to-primary2"
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.5 }}
-              viewport={{ once: true, amount: 0.1 }}
-            >
-              <p className="text-4xl text-center ">
-                <animated.span
-                  className={`${language === "si" ? "font-poppins" : ""}`}
-                >
-                  {animatedCounter4.number.to((n) => `${n.toFixed(0)}+`)}
-                </animated.span>
-              </p>
-              <p
-                className={`px-12 text-4xl ${
-                  language === "si" ? "font-poppins" : ""
-                }`}
-              >
-                |
-              </p>
-              <p className="text-lg text-center">
-                {currentContent.resgisteduser}
-              </p>
-            </motion.div>
-
-            {/* 12 */}
-            <motion.div
-              className="h-[35vh]  bg-gray-100 shadow ring-1 ring-inset ring-gray-200 rounded-[8px] "
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 1.2 }}
-              viewport={{ once: true, amount: 0.1 }}
-            >
-              <img
-                src={Img8}
-                alt="Grid 1"
-                className="object-cover w-full h-full rounded-xl"
-              />
-            </motion.div>
+            </Reveal>
+            <MobilePhoto image={img7} />
+            <Reveal className={`flex items-center justify-center p-6 rounded-[8px] ${green}`}>
+              <NumberAndText number={content.usersNumber} text={content.registeredUsers} />
+            </Reveal>
+            <MobilePhoto image={img8} />
           </div>
         </div>
-        <motion.div
-          className="flex w-full justify-center items-center"
-          initial={{ opacity: 0, y: 50 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.5 }}
-          viewport={{ once: true, amount: 0.1 }}
-        >
-          <div className="flex items-center justify-center">
-            <button
-              className="text-primary1 border-2 bg-white border-primary1  hover:scale-[1.02] rounded-[8px] h-[48px] w-auto hover:text-primaryHover2 transition-all duration-200 px-2"
-              onClick={handleClick}
-            >
-              {currentContent.Loadmore}
-            </button>
-          </div>
-        </motion.div>
+        <Reveal className="flex w-full justify-center items-center">
+          <button
+            className="text-primary1 border-2 bg-white border-primary1  hover:scale-[1.02] rounded-[8px] h-[48px] w-auto hover:text-primaryHover2 transition-all duration-200 px-2"
+            onClick={() => navigate("/gallery")}
+          >
+            {content.loadMore}
+          </button>
+        </Reveal>
       </div>
     </section>
   );
 };
+
+const MobilePhoto = ({ image }) => (
+  <Reveal delay={0.3} className={`h-[35vh] rounded-[8px] overflow-hidden ${photo}`}>
+    <Picture image={image} className="object-cover w-full h-full" />
+  </Reveal>
+);
 
 export default Gallery;

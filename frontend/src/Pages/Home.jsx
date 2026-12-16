@@ -1,76 +1,60 @@
-import React, { useRef, useEffect } from "react";
+import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
-import Landing from "../Components/Landing";
-import Gallery from "../Components/Gallery";
-import FAQ from "../Components/FAQ";
-import AboutUs from "../Components/AboutUs";
-import Advertisement from "../Components/Advertisement";
-import ContactUs from "../Components/ContactUs";
-import Footer from "../Components/Footer";
+import { useCms } from "../cms";
+import { scrollToSection } from "../links";
 import Navigation from "../Components/Navigation";
-import Map from "../Components/Map";
-import VortextComponent from "../Components/VortextComponent";
-import Text from "../Components/Elements/Text";
-import { SecondaryButton } from "../Components/Elements/Buttons"; // Import SecondaryButton
+import Landing from "../Components/Landing";
 import Video from "../Components/Video";
 import NewClass from "../Components/NewClass";
+import Map from "../Components/Map";
+import Gallery from "../Components/Gallery";
+import FAQ from "../Components/FAQ";
+import About from "../Components/About";
+import Advertisement from "../Components/Advertisement";
+import ContactUs from "../Components/ContactUs";
+import VortextComponent from "../Components/VortextComponent";
+import TextSection from "../Components/TextSection";
+
+// Section types from the dashboard and the component that shows each one
+const components = {
+	hero: Landing,
+	videos: Video,
+	announcements: NewClass,
+	locations: Map,
+	galleryPreview: Gallery,
+	faq: FAQ,
+	about: About,
+	highlights: Advertisement,
+	contact: ContactUs,
+	footer: VortextComponent,
+	richText: TextSection,
+};
 
 const Home = () => {
-  // Define refs for each section
-  const homeRef = useRef(null);
-  const locationsRef = useRef(null);
-  const galleryRef = useRef(null);
-  const contactRef = useRef(null);
+	const { pages } = useCms();
+	const { hash } = useLocation();
 
-  const location = useLocation();
+	useEffect(() => {
+		if (!hash) return undefined;
+		scrollToSection(hash.slice(1));
+		// Once more when the images above have taken their space
+		const timer = setTimeout(() => scrollToSection(hash.slice(1)), 1200);
+		return () => clearTimeout(timer);
+	}, [hash]);
 
-  useEffect(() => {
-    const params = new URLSearchParams(location.search);
-    const lang = params.get("lang");
-    if (lang) {
-      localStorage.setItem("language", lang);
-    }
-  }, [location]);
-
-  const scrollToMap = () => {
-    locationsRef.current.scrollIntoView({ behavior: "smooth" });
-  };
-
-  return (
-    <div className="flex flex-col max-w-[100vw] overflow-hidden">
-      <Navigation
-        homeRef={homeRef}
-        locationsRef={locationsRef}
-        galleryRef={galleryRef}
-        contactRef={contactRef}
-      />
-      <div ref={homeRef}>
-        <Landing mapref={locationsRef} />
-      </div>
-      <div>
-        <Video />
-      </div>
-      <NewClass />
-      <div ref={locationsRef}>
-        <Map />
-      </div>
-      <div ref={galleryRef}>
-        <Gallery />
-      </div>
-      <FAQ />
-      <Text />
-      <Advertisement />
-      <div ref={contactRef}>
-        <ContactUs />
-      </div>
-      <VortextComponent
-        homeRef={homeRef}
-        locationsRef={locationsRef}
-        galleryRef={galleryRef}
-        contactRef={contactRef}
-      />
-    </div>
-  );
+	return (
+		<div className="flex flex-col max-w-[100vw] overflow-hidden">
+			<Navigation />
+			{pages.home.sections.map(({ key, type, content }) => {
+				const Section = components[type];
+				return Section ? (
+					<div key={key} id={key}>
+						<Section content={content} />
+					</div>
+				) : null;
+			})}
+		</div>
+	);
 };
 
 export default Home;

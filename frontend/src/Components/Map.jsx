@@ -1,25 +1,24 @@
-import React, { useState, useEffect } from "react";
+import { useState } from "react";
 import { VscArrowRight, VscChromeClose } from "react-icons/vsc";
-import classimage1 from "../Assest/Web_Images/35.jpg";
-import classimage2 from "../Assest/Web_Images/5.jpg";
-import classimage3 from "../Assest/Web_Images/4.jpg";
-import classimage4 from "../Assest/Web_Images/066.jpg";
-import mapContent from "../content/MapContent";
-import classData from "../content/classdata";
 import { motion } from "framer-motion";
+import { useCms } from "../cms";
 
-const Map = () => {
+const SINHALA_DAYS = {
+  Monday: "සඳුදා",
+  Tuesday: "අඟහරුවාදා",
+  Wednesday: "බදාදා",
+  Thursday: "බ්‍රහස්පතින්දා",
+  Friday: "සිකුරාදා",
+  Saturday: "සෙනසුරාදා",
+  Sunday: "ඉරිදා",
+};
+
+const Map = ({ content }) => {
+  const { language, locations } = useCms();
   // State to control the visibility of the modal and the selected timetable data
   const [selectedTimetable, setSelectedTimetable] = useState(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [language, setLanguage] = useState("en");
 
-  useEffect(() => {
-    const savedLanguage = localStorage.getItem("language");
-    if (savedLanguage) {
-      setLanguage(savedLanguage);
-    }
-  }, []);
 
   // Function to open the modal with the timetable details
   const openModal = (institute) => {
@@ -33,15 +32,9 @@ const Map = () => {
     setSelectedTimetable(null);
   };
 
-  const mapimages = [classimage4, classimage1, classimage2, classimage3];
-  const content = mapContent[language] || mapContent.en;
-  const data = classData[language] || classData.en;
-
   return (
     <div
-      className={`container mx-auto relative min-h-auto px-2 lg:px-32  lg:min-h-full mt-10 lg:mt-0 py-5 pb-10 lg:py-16 ${
-        language === "si" ? "font-indumathi" : ""
-      }`}
+      className={`container mx-auto relative min-h-auto px-2 lg:px-32  lg:min-h-full mt-10 lg:mt-0 py-5 pb-10 lg:py-16`}
     >
       <div className="text-center lg:p-5 p-3">
         <div className="flex flex-col items-center justify-center px-5 lg:px-0">
@@ -52,9 +45,7 @@ const Map = () => {
             transition={{ duration: 0.5 }}
             viewport={{ once: true, amount: 0.3 }}
           >
-            <span className={`${language === "si" ? "font-amantha" : ""}`}>
-              {content.title}
-            </span>
+            {content.title}
           </motion.div>
           <motion.div
             className="font-reddit text-[28px] xl:text-[40px] 2xl:text-[48px] text-primarytext mb-2 font-medium w-auto lg:text-nowrap"
@@ -84,18 +75,18 @@ const Map = () => {
           transition={{ duration: 0.5, delay: 0.2 }}
           viewport={{ once: true, amount: 0.2 }}
         >
-          {data.map((institute, index) => (
+          {locations.map((institute) => (
             <div
-              key={index}
+              key={institute.id}
               className={`rounded-[16px] overflow-hidden transform transition-all duration-300 hover:scale-105 hover:shadow-2xl cursor-pointer w-[90vw] h-[340px] lg:h-[17vw] lg:w-[28vw] ${
                 language === "si" ? "font-poppins" : ""
               }`}
               onClick={() => openModal(institute)}
             >
               <div
-                className="w-full h-full"
+                className="w-full h-full bg-gradient-to-br from-primary1 to-primary2"
                 style={{
-                  backgroundImage: `url(${mapimages[index]})`,
+                  backgroundImage: institute.image ? `url("${institute.image.url}")` : undefined,
                   backgroundSize: "cover",
                   backgroundPosition: "center",
                 }}
@@ -106,18 +97,17 @@ const Map = () => {
                 }`}
               >
                 <h2 className="text-[16px] xl:text-[20px] 2xl:text-[19px] text-[#090909] font-[500]">
-                  {institute.locationName}
+                  {institute.name}
                 </h2>
                 <p className="text-[14px] xl:text-[15px] 2xl:text-[16px] font-normal text-[#606060]">
                   {institute.address}
                 </p>
-                <a
+                <button
                   className="text-primary2 hover:text-primaryHover1 text-[14px] xl:text-[15px] 2xl:text-[16px] flex items-center transition-all duration-300 hover:scale-[1.02]"
-                  onClick={() => openModal(institute)}
                 >
                   {content.viewTimetable}
                   <VscArrowRight />
-                </a>
+                </button>
               </div>
             </div>
           ))}
@@ -135,15 +125,23 @@ const Map = () => {
             <button
               className="absolute  right-1 m-3  w-8 h-8 bg-white border border-solid border-gray-300 flex justify-center items-center rounded-full hover:bg-primaryHover1 hover:text-white z-50"
               onClick={closeModal}
+              aria-label="Close"
             >
               <VscChromeClose />
             </button>
-            <iframe
-              className="w-full h-full object-cover rounded-lg" // Adjust iframe style
-              src={selectedTimetable.addressLink || "default-source"}
-              width="600"
-              title="Map"
-            />
+            {selectedTimetable.mapUrl ? (
+              <iframe
+                className="w-full h-full object-cover rounded-lg" // Adjust iframe style
+                src={selectedTimetable.mapUrl}
+                width="600"
+                title="Map"
+              />
+            ) : (
+              <div
+                className="w-full h-full rounded-lg bg-gradient-to-br from-primary1 to-primary2 bg-cover bg-center"
+                style={{ backgroundImage: selectedTimetable.image ? `url("${selectedTimetable.image.url}")` : undefined }}
+              />
+            )}
 
             <div className="absolute  bg-[#FFFFFF99] backdrop-blur-[5px] lg:p-4 bottom-0 rounded-[16px] w-screen lg:w-5/12 -mb-5 lg:mb-0 2xl:w-5/12  lg:h-fit lg:top-1/2 lg:right-5 transform  pb-5 lg:pb-0 translate-y-* lg:-translate-y-1/2 flex items-center justify-center shadow-lg">
               <div className="relative  overflow-hidden w-full px-4 lg:w-11/12 py-3">
@@ -154,7 +152,7 @@ const Map = () => {
                   }`}
                 >
                   <div className="font-medium text-[16px] xl:text-[20px] 2xl:text-[22px]">
-                    {selectedTimetable.locationName}
+                    {selectedTimetable.name}
                   </div>
                   <div>
                     <p className="mb-2 text-gray-600 font-thin text-[14px] xl:text-[16px] 2xl:text-[18px]">
@@ -182,12 +180,15 @@ const Map = () => {
                           }`}
                         >
                           <span className="font-medium text-[14px] xl:text-[16px] mt-[3px] 2xl:text-[18px] ">
-                            {classItem.classtype}
+                            {classItem.category}
                           </span>
                           <span className="font-light text-[14px] xl:text-[16px] mt-1 2xl:text-[18px]">
                             {classItem.year}
                           </span>
                         </div>
+                        {classItem.description && (
+                          <p className="mt-1 text-xs font-light whitespace-pre-line">{classItem.description}</p>
+                        )}
                       </div>
                       {/* Class Time */}
                       <div
@@ -195,7 +196,10 @@ const Map = () => {
                           language === "si" ? "font-reddit" : ""
                         }`}
                       >
-                        <p className="text-base font-normal">{classItem.day}</p>
+                        <p className="text-base font-normal">
+                          {language === "si" ? SINHALA_DAYS[classItem.day] : classItem.day}
+                        </p>
+                        {classItem.date && <p className="text-xs text-center">{classItem.date}</p>}
                         <p className="text-xs text-center">{classItem.time}</p>
                       </div>
                     </motion.div>

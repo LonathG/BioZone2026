@@ -1,8 +1,0 @@
-User-agent: *
-Allow: /
-Allow: /home
-Allow: /gallery
-Disallow: /admin
-Disallow: /admin/dashboard
-
-Sitemap: https://biozone2026.com/sitemap.xml
